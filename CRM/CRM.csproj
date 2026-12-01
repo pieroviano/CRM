@@ -7,7 +7,6 @@
 		<AssemblyTitle>CRM</AssemblyTitle>
 		<Product>CRM</Product>
 		<Copyright>Copyright ©  2017</Copyright>
-		<UseWindowsForms>true</UseWindowsForms>
 		<UseWPF>true</UseWPF>
 		<NoWarn>$(NoWarn);MSB3243;</NoWarn>
 	</PropertyGroup>

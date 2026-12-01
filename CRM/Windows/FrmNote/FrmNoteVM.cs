@@ -5,7 +5,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-using Forms = System.Windows.Forms;
 using System.Windows.Input;
 using System.IO;
 
@@ -257,9 +256,9 @@ namespace CRM.Windows.FrmNote
 
         public void AttachFile()
         {
-            Forms.OpenFileDialog ofd = new Forms.OpenFileDialog();
+            var ofd = new Microsoft.Win32.OpenFileDialog();
 
-            if (ofd.ShowDialog() == Forms.DialogResult.OK)
+            if (ofd.ShowDialog() == true)
             {
                 if (File.Exists(ofd.FileName))
                 {
