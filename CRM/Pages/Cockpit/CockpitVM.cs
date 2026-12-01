@@ -39,7 +39,7 @@ namespace CRM.Pages.Cockpit
         }
         public ICommand OpenAttachmentCommand
         {
-            get { return new RelayCommand(p => new Action(this.OpenAttachment).BeginInvoke(null, null)); }
+            get { return new RelayCommand(p => Task.Run(this.OpenAttachment)); }
         }
         public ICommand OpenFolderCommand
         {
@@ -277,7 +277,9 @@ namespace CRM.Pages.Cockpit
         }
         private void LoadContactPersonsAsync()
         {
-            new Action<int>(model.LoadContactPersons).BeginInvoke(Cid, p => { ContactPersons = model.ContactPersons; }, null);
+            int cid = Cid; // read now, as BeginInvoke did with its argument
+            Task.Run(() => model.LoadContactPersons(cid))
+                .ContinueWith(t => { ContactPersons = model.ContactPersons; });
         }
 
         private DataRowView selectedContactPerson;

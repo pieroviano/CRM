@@ -95,7 +95,7 @@ namespace CRM.Pages
         {
             foreach(Action a in AsyncUpdateCalls)
             {
-                a.BeginInvoke(null, null);
+                Task.Run(a);
             }
         }
 

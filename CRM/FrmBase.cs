@@ -57,7 +57,8 @@ namespace CRM
 
             try
             {
-                model.Tasks.Add(new Action<String>(s => model.ExecuteActionQuery(s)).BeginInvoke(sql, p => { CRM.Pages.Navigator.UpdateTablesAsync(); }, null));                
+                model.Tasks.Add(Task.Run(() => model.ExecuteActionQuery(sql))
+                    .ContinueWith(t => CRM.Pages.Navigator.UpdateTablesAsync()));
             }
             catch(Exception e)
             {

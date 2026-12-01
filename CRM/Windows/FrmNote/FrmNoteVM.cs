@@ -244,7 +244,7 @@ namespace CRM.Windows.FrmNote
                 }
                 if (!isCanceled)
                 {
-                    model.Tasks.Add(new Action(() => File.Copy(pathSrcAttachment + Attachment, pathDst)).BeginInvoke(null, null));
+                    model.Tasks.Add(Task.Run(() => File.Copy(pathSrcAttachment + Attachment, pathDst)));
                 }
             }
         }
