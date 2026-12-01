@@ -19,7 +19,7 @@ dotnet test CRMTests/CRMTests.csproj --filter "FullyQualifiedName~FrmNoteVMTests
 
 - The projects are being migrated from old-style csproj with `packages.config` to SDK-style. As of that migration, `dotnet build` fails with MSB3822/MSB3823 because `Properties/Resources.resx` holds non-string resources. Fixing it needs `GenerateResourceUsePreserializedResources` and a `System.Resources.Extensions` reference, or a build with Visual Studio's MSBuild.
 - **Build in Release to get table filtering.** In `CustomControls/TableControlDv.cs`, the column-filter code sits behind `#if !DEBUG`, because it breaks the XAML designer.
-- **The tests are integration tests.** They need a live PostgreSQL database set up from `SetUpCrmDb.sql`, a `Config.xml` with valid credentials in the output directory, and an existing `pathCustomerFolders`. `CRMTests/TestCases/TestCase.cs` inserts and deletes fixture rows with id/cid `9999` directly in the real database.
+- **The tests are integration tests.** They need a live PostgreSQL database set up from `SetUpCrmDb.sql` (the root `Dockerfile` builds a `postgres` image that does this on first start: `docker build -t crm-db .` then `docker run -d -e POSTGRES_PASSWORD=<pw> -p 5432:5432 crm-db`), a `Config.xml` with valid credentials in the output directory, and an existing `pathCustomerFolders`. `CRMTests/TestCases/TestCase.cs` inserts and deletes fixture rows with id/cid `9999` directly in the real database.
 
 ## Runtime configuration
 
