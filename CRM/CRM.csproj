@@ -9,6 +9,7 @@
 		<Copyright>Copyright ©  2017</Copyright>
 		<UseWindowsForms>true</UseWindowsForms>
 		<UseWPF>true</UseWPF>
+		<NoWarn>$(NoWarn);MSB3243;</NoWarn>
 	</PropertyGroup>
 	<PropertyGroup>
 		<ApplicationIcon>Resources\Icon.ico</ApplicationIcon>
