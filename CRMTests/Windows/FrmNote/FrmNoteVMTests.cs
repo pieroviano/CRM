@@ -130,7 +130,7 @@ namespace CRM.Windows.FrmNote.Tests
             }
             if (!File.Exists(srcPathFile))
             {
-                File.Create(srcPathFile);
+                File.Create(srcPathFile).Dispose(); // release the handle so File.Copy can read it
             }
 
             // clean up destination folder            
