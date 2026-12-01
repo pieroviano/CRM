@@ -1,4 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Xunit;
 using CRM.Model;
 using System;
 using System.Collections.Generic;
@@ -9,47 +9,45 @@ using System.Data;
 
 namespace CRM.Model.Tests
 {
-    [TestClass()]
     public class ModelBaseTests
     {
-        ModelBase mb;
-
-        [TestInitialize]
-        public void Init()
+        public ModelBaseTests()
         {
             mb = new ModelBase();
         }
 
-        [TestMethod()]
+        ModelBase mb;
+
+        [Fact()]
         public void LoadTableTest()
         {
             DataView dv = null;
             mb.LoadTable(out dv, "SELECT * FROM customers");
-            Assert.IsTrue(dv != null);
+            Assert.True(dv != null);
         }
 
-        [TestMethod()]
+        [Fact()]
         public void ExecuteScalarTest()
         {
             object o = mb.ExecuteScalar("SELECT Count(*) FROM customers;");
-            Assert.IsTrue((long)o >= 0);
+            Assert.True((long)o >= 0);
         }
 
-        [TestMethod()]
+        [Fact()]
         public void ExecuteActionQueryTest()
         {
             string sqlLastId = "SELECT Max(cid) AS last_id FROM customers";
 
             long cid = 0;
-            long.TryParse(mb.ExecuteScalar(sqlLastId).ToString(), out cid);            
+            long.TryParse(mb.ExecuteScalar(sqlLastId).ToString(), out cid);
             cid++;
-            
+
             mb.ExecuteActionQuery("INSERT INTO customers(cid) VALUES(" + cid.ToString("0") + ")");
-            Assert.IsTrue(cid == long.Parse(mb.ExecuteScalar(sqlLastId).ToString()));
-            
+            Assert.True(cid == long.Parse(mb.ExecuteScalar(sqlLastId).ToString()));
+
             mb.ExecuteActionQuery("DELETE FROM customers WHERE cid = " + cid.ToString("0"));
             cid--;
-            Assert.IsTrue(cid == long.Parse(mb.ExecuteScalar(sqlLastId).ToString()));
+            Assert.True(cid == long.Parse(mb.ExecuteScalar(sqlLastId).ToString()));
         }
     }
 }

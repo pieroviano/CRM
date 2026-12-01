@@ -1,4 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Xunit;
 using CRM.Model;
 using System;
 using System.Collections.Generic;
@@ -9,27 +9,26 @@ using CRMTests.TestCases;
 
 namespace CRM.Model.Tests
 {
-    [TestClass()]
     public class SqlStatementsTests
     {
-        [TestMethod()]
+        [Fact()]
         public void DateToSqlTest()
         {
             string s = SqlStatements.DateToSql(new DateTime(2017, 12, 1, 11, 10, 9));
-            Assert.AreEqual(s, @"timestamp '2017-12-01 11:10:09'");
+            Assert.Equal(s, @"timestamp '2017-12-01 11:10:09'");
         }
 
-        [TestMethod()]
+        [Fact()]
         public void ConvertToSqlTest()
         {
-            Assert.AreEqual("True", SqlStatements.ConvertToSql(ColTypes.Boolean, true));
-            Assert.AreEqual(@"timestamp '2017-01-01 00:00:00'", SqlStatements.ConvertToSql(ColTypes.Date, new DateTime(2017, 1, 1)));
-            Assert.AreEqual("9", SqlStatements.ConvertToSql(ColTypes.Numeric, 9));
-            Assert.AreEqual(@"'ab'", SqlStatements.ConvertToSql(ColTypes.Text, "a'b"));
-            Assert.AreEqual("NULL", SqlStatements.ConvertToSql(ColTypes.Text, null));
+            Assert.Equal("True", SqlStatements.ConvertToSql(ColTypes.Boolean, true));
+            Assert.Equal(@"timestamp '2017-01-01 00:00:00'", SqlStatements.ConvertToSql(ColTypes.Date, new DateTime(2017, 1, 1)));
+            Assert.Equal("9", SqlStatements.ConvertToSql(ColTypes.Numeric, 9));
+            Assert.Equal(@"'ab'", SqlStatements.ConvertToSql(ColTypes.Text, "a'b"));
+            Assert.Equal("NULL", SqlStatements.ConvertToSql(ColTypes.Text, null));
         }
 
-        [TestMethod()]
+        [Fact()]
         public void BuildInsertTest()
         {
             DefTblCustomers def = new DefTblCustomers();
@@ -37,10 +36,10 @@ namespace CRM.Model.Tests
             map.Add(def.Cid, 1);
             map.Add(def.Company, "test");
             String sql = SqlStatements.BuildInsert(def.TblName, map);
-            Assert.AreEqual(String.Format("INSERT INTO {0}({1},{2}) VALUES(1,'test');", def.TblName, def.Cid.Name, def.Company.Name), sql);
+            Assert.Equal(String.Format("INSERT INTO {0}({1},{2}) VALUES(1,'test');", def.TblName, def.Cid.Name, def.Company.Name), sql);
         }
 
-        [TestMethod()]
+        [Fact()]
         public void BuildUpdateTest()
         {
             DefTblCustomers def = new DefTblCustomers();
@@ -49,7 +48,7 @@ namespace CRM.Model.Tests
             map.Add(def.Company, TestCustomer.company);
             map.Add(def.Address, TestCustomer.address);
             String sql = SqlStatements.BuildUpdate(def.TblName, map, new Tuple<ColDef, object>(def.Cid, TestCustomer.cid));
-            Assert.AreEqual(String.Format("UPDATE {0} SET {1} = '{2}',{3} = '{4}' WHERE {5} = {6};", def.TblName, def.Company.Name, TestCustomer.company, def.Address.Name, TestCustomer.address, def.Cid.Name, TestCustomer.cid), sql);            
+            Assert.Equal(String.Format("UPDATE {0} SET {1} = '{2}',{3} = '{4}' WHERE {5} = {6};", def.TblName, def.Company.Name, TestCustomer.company, def.Address.Name, TestCustomer.address, def.Cid.Name, TestCustomer.cid), sql);
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Xunit;
 using CRM.Windows.FrmContactPerson;
 using System;
 using System.Collections.Generic;
@@ -14,17 +14,16 @@ using System.Data;
 
 namespace CRM.Windows.FrmContactPerson.Tests
 {
-    [TestClass()]
     public class FrmContactPersonVMTests
-    {    
-        [TestMethod()]
+    {
+        [Fact()]
         public void NewSubmitCommandTest()
         {
             Model.Model m = Model.Model.GetModel();
             DefTblContactPersons def = new DefTblContactPersons();
 
             // set up model state    
-            TestCase.CleanUp();        
+            TestCase.CleanUp();
             m.ExecuteActionQuery(String.Format("DELETE FROM {0} WHERE {1} = {2};", def.TblName, def.Cid.Name, TestContactPerson.cid));
             TestCase.PopulateTestData();
             m.Cid = TestContactPerson.cid;
@@ -37,14 +36,14 @@ namespace CRM.Windows.FrmContactPerson.Tests
             FrmContactPersonVM vm = new FrmContactPersonVM(null);
 
             // check that no data has been loaded
-            Assert.AreEqual(vm.Id, 0);
-            Assert.AreEqual(vm.Cid, TestContactPerson.cid);
-            Assert.AreEqual(vm.Forename, null);
-            Assert.AreEqual(vm.Surname, null);
-            Assert.AreEqual(vm.Gender, null);
-            Assert.AreEqual(vm.Email, null);
-            Assert.AreEqual(vm.Phone, null);
-            Assert.AreEqual(vm.MainContact, false);
+            Assert.Equal(vm.Id, 0);
+            Assert.Equal(vm.Cid, TestContactPerson.cid);
+            Assert.Equal(vm.Forename, null);
+            Assert.Equal(vm.Surname, null);
+            Assert.Equal(vm.Gender, null);
+            Assert.Equal(vm.Email, null);
+            Assert.Equal(vm.Phone, null);
+            Assert.Equal(vm.MainContact, false);
 
             // enter data
             vm.Forename = TestContactPerson.forename;
@@ -69,22 +68,22 @@ namespace CRM.Windows.FrmContactPerson.Tests
                 {
                     max = int.Parse(m.ContactPersons[i][def.Id.Name].ToString());
                     lastEntry = i;
-                }            
+                }
             }
-            Assert.AreEqual(m.ContactPersons[lastEntry][def.Cid.Name], TestContactPerson.cid);
-            Assert.AreEqual(m.ContactPersons[lastEntry][def.Forename.Name], TestContactPerson.forename);
-            Assert.AreEqual(m.ContactPersons[lastEntry][def.Surname.Name], TestContactPerson.surname);
-            Assert.AreEqual(m.ContactPersons[lastEntry][def.Gender.Name], TestContactPerson.gender);
-            Assert.AreEqual(m.ContactPersons[lastEntry][def.Email.Name], TestContactPerson.email);
-            Assert.AreEqual(m.ContactPersons[lastEntry][def.Phone.Name], TestContactPerson.phone);
-            Assert.AreEqual(m.ContactPersons[lastEntry][def.MainContact.Name], TestContactPerson.mainContact);
-        
+            Assert.Equal(m.ContactPersons[lastEntry][def.Cid.Name], TestContactPerson.cid);
+            Assert.Equal(m.ContactPersons[lastEntry][def.Forename.Name], TestContactPerson.forename);
+            Assert.Equal(m.ContactPersons[lastEntry][def.Surname.Name], TestContactPerson.surname);
+            Assert.Equal(m.ContactPersons[lastEntry][def.Gender.Name], TestContactPerson.gender);
+            Assert.Equal(m.ContactPersons[lastEntry][def.Email.Name], TestContactPerson.email);
+            Assert.Equal(m.ContactPersons[lastEntry][def.Phone.Name], TestContactPerson.phone);
+            Assert.Equal(m.ContactPersons[lastEntry][def.MainContact.Name], TestContactPerson.mainContact);
+
             // clean up
             m.ExecuteActionQuery(String.Format("DELETE FROM {0} WHERE {1} = {2};", def.TblName, def.Cid.Name, TestContactPerson.cid));
             TestCase.CleanUp();
         }
 
-        [TestMethod()]
+        [Fact()]
         public void EditSubmitCommandTest()
         {
             Model.Model m = Model.Model.GetModel();
@@ -102,14 +101,14 @@ namespace CRM.Windows.FrmContactPerson.Tests
             FrmContactPersonVM vm = new FrmContactPersonVM(null);
 
             // check if data has been loaded correctly
-            Assert.AreEqual(vm.Id, TestContactPerson.id);
-            Assert.AreEqual(vm.Cid, TestContactPerson.cid);            
-            Assert.AreEqual(vm.Forename, TestContactPerson.forename);
-            Assert.AreEqual(vm.Surname, TestContactPerson.surname);
-            Assert.AreEqual(vm.Gender, TestContactPerson.gender);
-            Assert.AreEqual(vm.Email, TestContactPerson.email);
-            Assert.AreEqual(vm.Phone, TestContactPerson.phone);
-            Assert.AreEqual(vm.MainContact, TestContactPerson.mainContact);
+            Assert.Equal(vm.Id, TestContactPerson.id);
+            Assert.Equal(vm.Cid, TestContactPerson.cid);
+            Assert.Equal(vm.Forename, TestContactPerson.forename);
+            Assert.Equal(vm.Surname, TestContactPerson.surname);
+            Assert.Equal(vm.Gender, TestContactPerson.gender);
+            Assert.Equal(vm.Email, TestContactPerson.email);
+            Assert.Equal(vm.Phone, TestContactPerson.phone);
+            Assert.Equal(vm.MainContact, TestContactPerson.mainContact);
 
             // edit data
             vm.Forename = TestContactPerson.forename + "2";
@@ -126,12 +125,12 @@ namespace CRM.Windows.FrmContactPerson.Tests
             Thread.Sleep(1000);
 
             // check modified entries
-            Assert.AreEqual(m.ContactPersons[0][def.Forename.Name], TestContactPerson.forename + "2");
-            Assert.AreEqual(m.ContactPersons[0][def.Surname.Name], TestContactPerson.surname + "2");
-            Assert.AreEqual(m.ContactPersons[0][def.Gender.Name], "f");
-            Assert.AreEqual(m.ContactPersons[0][def.Email.Name], TestContactPerson.email + "2");
-            Assert.AreEqual(m.ContactPersons[0][def.Phone.Name], TestContactPerson.phone + "2");
-            Assert.AreEqual(m.ContactPersons[0][def.MainContact.Name], false);
+            Assert.Equal(m.ContactPersons[0][def.Forename.Name], TestContactPerson.forename + "2");
+            Assert.Equal(m.ContactPersons[0][def.Surname.Name], TestContactPerson.surname + "2");
+            Assert.Equal(m.ContactPersons[0][def.Gender.Name], "f");
+            Assert.Equal(m.ContactPersons[0][def.Email.Name], TestContactPerson.email + "2");
+            Assert.Equal(m.ContactPersons[0][def.Phone.Name], TestContactPerson.phone + "2");
+            Assert.Equal(m.ContactPersons[0][def.MainContact.Name], false);
 
             TestCase.CleanUp();
         }

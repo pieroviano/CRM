@@ -1,4 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Xunit;
 using CRM.Model;
 using System;
 using System.Collections.Generic;
@@ -9,34 +9,33 @@ using System.Data;
 
 namespace CRM.Model.Tests
 {
-    [TestClass()]
     public class ModelTests
     {
-        [TestMethod()]
+        [Fact()]
         public void LoadCustomersTest()
         {
             Model m = Model.GetModel();
             DataView dv = null;
             dv = m.Customers;
-            Assert.IsTrue(dv != null);
+            Assert.True(dv != null);
         }
 
-        [TestMethod()]
+        [Fact()]
         public void LoadContactPersonsTest()
         {
             Model m = Model.GetModel();
             DataView dv = null;
             dv = m.ContactPersons;
-            Assert.IsTrue(dv != null);
+            Assert.True(dv != null);
         }
 
-        [TestMethod()]
+        [Fact()]
         public void LoadNotesTest()
         {
             Model m = Model.GetModel();
             DataView dv = null;
             dv = m.Notes;
-            Assert.IsTrue(dv != null);
+            Assert.True(dv != null);
         }
     }
 }

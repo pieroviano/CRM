@@ -1,4 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Xunit;
 using CRM.Windows.FrmNote;
 using System;
 using System.Collections.Generic;
@@ -12,10 +12,9 @@ using CRM.Model;
 
 namespace CRM.Windows.FrmNote.Tests
 {
-    [TestClass()]
     public class FrmNoteVMTests
     {
-        [TestMethod()]
+        [Fact()]
         public void NewSubmitCommandTest()
         {
             Model.Model m = Model.Model.GetModel();
@@ -34,14 +33,14 @@ namespace CRM.Windows.FrmNote.Tests
             FrmNoteVM vm = new FrmNoteVM(null);
 
             // check that no data has been loaded
-            Assert.AreEqual(vm.Id, 0);
-            Assert.AreEqual(vm.Cid, TestNote.cid);
-            Assert.AreEqual(vm.CreatedBy, null);
-            Assert.AreEqual(vm.EntryDate, null);
-            Assert.AreEqual(vm.Memo, null);
-            Assert.AreEqual(vm.Category, null);
-            Assert.AreEqual(vm.Attachment, null);
-            Assert.AreEqual(vm.PathSrcAttachment, null);
+            Assert.Equal(vm.Id, 0);
+            Assert.Equal(vm.Cid, TestNote.cid);
+            Assert.Equal(vm.CreatedBy, null);
+            Assert.Equal(vm.EntryDate, null);
+            Assert.Equal(vm.Memo, null);
+            Assert.Equal(vm.Category, null);
+            Assert.Equal(vm.Attachment, null);
+            Assert.Equal(vm.PathSrcAttachment, null);
 
             // enter data
             vm.Memo = TestNote.memo;
@@ -56,19 +55,19 @@ namespace CRM.Windows.FrmNote.Tests
 
             // check new entries
             int lastEntry = m.Notes.Count - 1;
-            Assert.AreEqual(m.Notes[lastEntry][def.Cid.Name], TestNote.cid);
-            Assert.AreEqual(m.Notes[lastEntry][def.CreatedBy.Name], System.Environment.UserName);
-            Assert.AreEqual(((DateTime)m.Notes[lastEntry][def.EntryDate.Name]).Date, DateTime.Now.Date);
-            Assert.AreEqual(m.Notes[lastEntry][def.Memo.Name], TestNote.memo);
-            Assert.AreEqual(m.Notes[lastEntry][def.Category.Name], TestNote.category);            
-            Assert.AreEqual(m.Notes[lastEntry][def.Attachment.Name].ToString(), "");
+            Assert.Equal(m.Notes[lastEntry][def.Cid.Name], TestNote.cid);
+            Assert.Equal(m.Notes[lastEntry][def.CreatedBy.Name], System.Environment.UserName);
+            Assert.Equal(((DateTime)m.Notes[lastEntry][def.EntryDate.Name]).Date, DateTime.Now.Date);
+            Assert.Equal(m.Notes[lastEntry][def.Memo.Name], TestNote.memo);
+            Assert.Equal(m.Notes[lastEntry][def.Category.Name], TestNote.category);
+            Assert.Equal(m.Notes[lastEntry][def.Attachment.Name].ToString(), "");
 
             // clean up
             m.ExecuteActionQuery(String.Format("DELETE FROM {0} WHERE {1} = {2};", def.TblName, def.Cid.Name, TestNote.cid));
             TestCase.CleanUp();
         }
 
-        [TestMethod()]
+        [Fact()]
         public void EditSubmitCommandTest()
         {
             Model.Model m = Model.Model.GetModel();
@@ -87,13 +86,13 @@ namespace CRM.Windows.FrmNote.Tests
             FrmNoteVM vm = new FrmNoteVM(null);
 
             // check if data has been loaded correctly
-            Assert.AreEqual(vm.Id, TestNote.id);
-            Assert.AreEqual(vm.Cid, TestNote.cid);
-            Assert.AreEqual(vm.CreatedBy, TestNote.createdBy);
-            Assert.AreEqual(vm.EntryDate, TestNote.entryDate);
-            Assert.AreEqual(vm.Memo, TestNote.memo);
-            Assert.AreEqual(vm.Category, TestNote.category);
-            Assert.AreEqual(vm.Attachment, TestNote.attachment);
+            Assert.Equal(vm.Id, TestNote.id);
+            Assert.Equal(vm.Cid, TestNote.cid);
+            Assert.Equal(vm.CreatedBy, TestNote.createdBy);
+            Assert.Equal(vm.EntryDate, TestNote.entryDate);
+            Assert.Equal(vm.Memo, TestNote.memo);
+            Assert.Equal(vm.Category, TestNote.category);
+            Assert.Equal(vm.Attachment, TestNote.attachment);
 
             // edit data
             vm.Memo = TestNote.memo + "2";
@@ -107,17 +106,17 @@ namespace CRM.Windows.FrmNote.Tests
             Thread.Sleep(1000);
 
             // check modified entries
-            Assert.AreEqual(m.Notes[0][def.Id.Name], TestNote.id);
-            Assert.AreEqual(m.Notes[0][def.CreatedBy.Name], TestNote.createdBy);
-            Assert.AreEqual(m.Notes[0][def.EntryDate.Name], TestNote.entryDate);
-            Assert.AreEqual(m.Notes[0][def.Memo.Name], TestNote.memo + "2");
-            Assert.AreEqual(m.Notes[0][def.Category.Name], TestNote.category + "2");
-            Assert.AreEqual(m.Notes[0][def.Attachment.Name], TestNote.attachment);
+            Assert.Equal(m.Notes[0][def.Id.Name], TestNote.id);
+            Assert.Equal(m.Notes[0][def.CreatedBy.Name], TestNote.createdBy);
+            Assert.Equal(m.Notes[0][def.EntryDate.Name], TestNote.entryDate);
+            Assert.Equal(m.Notes[0][def.Memo.Name], TestNote.memo + "2");
+            Assert.Equal(m.Notes[0][def.Category.Name], TestNote.category + "2");
+            Assert.Equal(m.Notes[0][def.Attachment.Name], TestNote.attachment);
 
             TestCase.CleanUp();
         }
 
-        [TestMethod()]
+        [Fact()]
         public void CopyAttachmentTest()
         {
             // set up
@@ -128,7 +127,7 @@ namespace CRM.Windows.FrmNote.Tests
             if (!Directory.Exists(srcPath))
             {
                 Directory.CreateDirectory(srcPath);
-            }            
+            }
             if (!File.Exists(srcPathFile))
             {
                 File.Create(srcPathFile);
@@ -145,11 +144,11 @@ namespace CRM.Windows.FrmNote.Tests
             vm.Cid = TestNote.cid;
             vm.PathSrcAttachment = srcPath + @"\";
             vm.Attachment = TestNote.attachment;
-            
+
             vm.CopyAttachment();
             Thread.Sleep(1000);
 
-            Assert.IsTrue(File.Exists(dstPathFile));
+            Assert.True(File.Exists(dstPathFile));
 
             // clean up
             if (File.Exists(dstPathFile))
@@ -166,15 +165,15 @@ namespace CRM.Windows.FrmNote.Tests
             }
         }
 
-        [TestMethod()]
+        [Fact()]
         public void RemoveAttachmentCommandTest()
         {
             FrmNoteVM vm = new FrmNoteVM(null);
             vm.Attachment = "file.txt";
             vm.PathSrcAttachment = "path/test";
             vm.RemoveAttachmentCommand.Execute(null);
-            Assert.AreEqual(vm.Attachment, null);
-            Assert.AreEqual(vm.PathSrcAttachment, null);
+            Assert.Equal(vm.Attachment, null);
+            Assert.Equal(vm.PathSrcAttachment, null);
         }
     }
 }

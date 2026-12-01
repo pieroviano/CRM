@@ -1,4 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Xunit;
 using CRM;
 using System;
 using System.Collections.Generic;
@@ -11,14 +11,13 @@ using System.Windows;
 
 namespace CRM.Tests
 {
-    [TestClass()]
     public class ConfigTests
     {
-        [TestMethod()]
+        [Fact()]
         public void GetConfigTest()
         {
-            Config config = Config.GetConfig();            
-            Assert.IsTrue(config != null);
+            Config config = Config.GetConfig();
+            Assert.True(config != null);
         }
     }
 }

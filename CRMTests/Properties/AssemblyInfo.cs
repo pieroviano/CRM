@@ -6,3 +6,6 @@ using System.Runtime.InteropServices;
 // für COM-Komponenten unsichtbar.  Wenn Sie auf einen Typ in dieser Assembly von 
 // COM aus zugreifen müssen, sollten Sie das ComVisible-Attribut für diesen Typ auf "True" festlegen.
 [assembly: ComVisible(false)]
+
+// Integration tests share fixture rows (id/cid 9999) and the Model singleton, so run sequentially.
+[assembly: Xunit.CollectionBehavior(DisableTestParallelization = true)]
