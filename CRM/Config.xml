@@ -6,7 +6,7 @@
     <user>crm_user</user>
     <password>123</password>
   </connectionString>
-  <pathCustomerFolders>D:\CRM\Customers</pathCustomerFolders>
+  <pathCustomerFolders>C:\Temp\Customers</pathCustomerFolders>
   <!-- language-tag: default = English, further options: es, de -->
   <language>default</language>
 </root>
