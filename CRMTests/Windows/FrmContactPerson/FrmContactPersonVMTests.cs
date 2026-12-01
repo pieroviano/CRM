@@ -36,14 +36,14 @@ namespace CRM.Windows.FrmContactPerson.Tests
             FrmContactPersonVM vm = new FrmContactPersonVM(null);
 
             // check that no data has been loaded
-            Assert.Equal(vm.Id, 0);
+            Assert.Equal(0, vm.Id);
             Assert.Equal(vm.Cid, TestContactPerson.cid);
-            Assert.Equal(vm.Forename, null);
-            Assert.Equal(vm.Surname, null);
-            Assert.Equal(vm.Gender, null);
-            Assert.Equal(vm.Email, null);
-            Assert.Equal(vm.Phone, null);
-            Assert.Equal(vm.MainContact, false);
+            Assert.Null(vm.Forename);
+            Assert.Null(vm.Surname);
+            Assert.Null(vm.Gender);
+            Assert.Null(vm.Email);
+            Assert.Null(vm.Phone);
+            Assert.False(vm.MainContact);
 
             // enter data
             vm.Forename = TestContactPerson.forename;
@@ -127,10 +127,10 @@ namespace CRM.Windows.FrmContactPerson.Tests
             // check modified entries
             Assert.Equal(m.ContactPersons[0][def.Forename.Name], TestContactPerson.forename + "2");
             Assert.Equal(m.ContactPersons[0][def.Surname.Name], TestContactPerson.surname + "2");
-            Assert.Equal(m.ContactPersons[0][def.Gender.Name], "f");
+            Assert.Equal("f", m.ContactPersons[0][def.Gender.Name]);
             Assert.Equal(m.ContactPersons[0][def.Email.Name], TestContactPerson.email + "2");
             Assert.Equal(m.ContactPersons[0][def.Phone.Name], TestContactPerson.phone + "2");
-            Assert.Equal(m.ContactPersons[0][def.MainContact.Name], false);
+            Assert.False((bool)m.ContactPersons[0][def.MainContact.Name]);
 
             TestCase.CleanUp();
         }

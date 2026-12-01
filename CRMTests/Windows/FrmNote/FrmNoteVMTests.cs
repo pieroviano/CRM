@@ -33,14 +33,14 @@ namespace CRM.Windows.FrmNote.Tests
             FrmNoteVM vm = new FrmNoteVM(null);
 
             // check that no data has been loaded
-            Assert.Equal(vm.Id, 0);
+            Assert.Equal(0, vm.Id);
             Assert.Equal(vm.Cid, TestNote.cid);
-            Assert.Equal(vm.CreatedBy, null);
-            Assert.Equal(vm.EntryDate, null);
-            Assert.Equal(vm.Memo, null);
-            Assert.Equal(vm.Category, null);
-            Assert.Equal(vm.Attachment, null);
-            Assert.Equal(vm.PathSrcAttachment, null);
+            Assert.Null(vm.CreatedBy);
+            Assert.Null(vm.EntryDate);
+            Assert.Null(vm.Memo);
+            Assert.Null(vm.Category);
+            Assert.Null(vm.Attachment);
+            Assert.Null(vm.PathSrcAttachment);
 
             // enter data
             vm.Memo = TestNote.memo;
@@ -60,7 +60,7 @@ namespace CRM.Windows.FrmNote.Tests
             Assert.Equal(((DateTime)m.Notes[lastEntry][def.EntryDate.Name]).Date, DateTime.Now.Date);
             Assert.Equal(m.Notes[lastEntry][def.Memo.Name], TestNote.memo);
             Assert.Equal(m.Notes[lastEntry][def.Category.Name], TestNote.category);
-            Assert.Equal(m.Notes[lastEntry][def.Attachment.Name].ToString(), "");
+            Assert.Equal("", m.Notes[lastEntry][def.Attachment.Name].ToString());
 
             // clean up
             m.ExecuteActionQuery(String.Format("DELETE FROM {0} WHERE {1} = {2};", def.TblName, def.Cid.Name, TestNote.cid));
@@ -172,8 +172,8 @@ namespace CRM.Windows.FrmNote.Tests
             vm.Attachment = "file.txt";
             vm.PathSrcAttachment = "path/test";
             vm.RemoveAttachmentCommand.Execute(null);
-            Assert.Equal(vm.Attachment, null);
-            Assert.Equal(vm.PathSrcAttachment, null);
+            Assert.Null(vm.Attachment);
+            Assert.Null(vm.PathSrcAttachment);
         }
     }
 }

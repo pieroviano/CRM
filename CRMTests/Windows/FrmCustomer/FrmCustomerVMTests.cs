@@ -30,14 +30,14 @@ namespace CRM.Windows.FrmCustomer.Tests
             FrmCustomerVM vm = new FrmCustomerVM(null);
 
             // check that no data has been loaded
-            Assert.Equal(vm.Cid, 0);
-            Assert.Equal(vm.Company, null);
-            Assert.Equal(vm.Address, null);
-            Assert.Equal(vm.Zip, null);
-            Assert.Equal(vm.City, null);
-            Assert.Equal(vm.Country, null);
-            Assert.Equal(vm.ContractId, null);
-            Assert.Equal(vm.ContractDate, null);
+            Assert.Equal(0, vm.Cid);
+            Assert.Null(vm.Company);
+            Assert.Null(vm.Address);
+            Assert.Null(vm.Zip);
+            Assert.Null(vm.City);
+            Assert.Null(vm.Country);
+            Assert.Null(vm.ContractId);
+            Assert.Null(vm.ContractDate);
 
             // enter data
             vm.Company = TestCustomer.company;

@@ -15,7 +15,7 @@ namespace CRM.Model.Tests
         public void DateToSqlTest()
         {
             string s = SqlStatements.DateToSql(new DateTime(2017, 12, 1, 11, 10, 9));
-            Assert.Equal(s, @"timestamp '2017-12-01 11:10:09'");
+            Assert.Equal(@"timestamp '2017-12-01 11:10:09'", s);
         }
 
         [Fact()]
