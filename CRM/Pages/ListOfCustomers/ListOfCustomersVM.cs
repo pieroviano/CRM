@@ -69,8 +69,8 @@ namespace CRM.Pages.ListOfCustomers
 
         }
 
-        private DataRowView selectedRow;
-        public DataRowView SelectedRow
+        private DataRowView? selectedRow;
+        public DataRowView? SelectedRow
         {
             get
             {

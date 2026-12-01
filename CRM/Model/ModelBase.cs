@@ -11,7 +11,7 @@ namespace CRM.Model
 {
     public class ModelBase
     {
-        private Config config;
+        private Config? config;
         public Config Config
         {
             get
@@ -56,11 +56,11 @@ namespace CRM.Model
 
  
 
-        public object ExecuteScalar(String sql)
+        public object? ExecuteScalar(String sql)
         {
             NpgsqlConnection con = new NpgsqlConnection(Config.ConnectionString);
             NpgsqlCommand cmd = new NpgsqlCommand(sql, con);
-            object result = null;
+            object? result = null;
             try
             {
                 con.Open();
@@ -98,7 +98,7 @@ namespace CRM.Model
             return result;
         }
 
-        public void PrintError(String additionalText, Exception e)
+        public void PrintError(String? additionalText, Exception e)
         {
             String msg = "";
             if (additionalText != null)

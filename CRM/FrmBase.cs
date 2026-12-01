@@ -14,9 +14,9 @@ namespace CRM
 
         public EntryMode Mode { get; set; }
 
-        protected Dictionary<ColDef, object> Map = new Dictionary<ColDef, object>();
+        protected Dictionary<ColDef, object?> Map = new Dictionary<ColDef, object?>();
 
-        protected void UpdateMap(ColDef key, object value)
+        protected void UpdateMap(ColDef key, object? value)
         {
             if (Map.ContainsKey(key))
             {
@@ -28,7 +28,7 @@ namespace CRM
             }
         }
 
-        protected void Submit(String tblName, Tuple<ColDef, Object> id)
+        protected void Submit(String tblName, Tuple<ColDef, Object?> id)
         {
             String sql = "";
            
@@ -42,8 +42,8 @@ namespace CRM
                         break;                                                
                     }
                 }
-                object _id = model.ExecuteScalar("SELECT (Max(" + id.Item1.Name + ") + 1) FROM " + tblName); // generate new id
-                if (_id.ToString().Equals(""))
+                object? _id = model.ExecuteScalar("SELECT (Max(" + id.Item1.Name + ") + 1) FROM " + tblName); // generate new id
+                if (_id!.ToString()!.Equals("")) // null (query error) throws, as before
                 {
                     _id = 1;
                 }

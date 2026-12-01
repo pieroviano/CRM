@@ -97,8 +97,8 @@ namespace CRM.Pages.Cockpit
             }
         }
 
-        private String address;
-        public string Address
+        private String? address;
+        public string? Address
         {
             get
             {
@@ -112,8 +112,8 @@ namespace CRM.Pages.Cockpit
             }
         }
 
-        private String zip;
-        public string Zip
+        private String? zip;
+        public string? Zip
         {
             get
             {
@@ -127,8 +127,8 @@ namespace CRM.Pages.Cockpit
             }
         }
 
-        private String city;
-        public string City
+        private String? city;
+        public string? City
         {
             get
             {
@@ -142,8 +142,8 @@ namespace CRM.Pages.Cockpit
             }
         }
 
-        private String country;
-        public string Country
+        private String? country;
+        public string? Country
         {
             get
             {
@@ -157,8 +157,8 @@ namespace CRM.Pages.Cockpit
             }
         }
 
-        private String contractId;
-        public string ContractId
+        private String? contractId;
+        public string? ContractId
         {
             get
             {
@@ -187,8 +187,8 @@ namespace CRM.Pages.Cockpit
             }
         }
 
-        private String company;
-        public string Company
+        private String? company;
+        public string? Company
         {
             get
             {
@@ -232,8 +232,8 @@ namespace CRM.Pages.Cockpit
         {
             try
             {
-                DataRow masterData = (from md in model.Customers.Table.AsEnumerable()
-                                      where md[model.TblCustomers.Cid.Name].ToString().Equals(Cid.ToString())
+                DataRow masterData = (from md in model.Customers.Table!.AsEnumerable()
+                                      where md[model.TblCustomers.Cid.Name].ToString()!.Equals(Cid.ToString())
                                       select md).First();
 
                 Address = masterData[model.TblCustomers.Address.Name].ToString();
@@ -258,7 +258,7 @@ namespace CRM.Pages.Cockpit
 
         #region Contact Persons
 
-        private DataView contactPersons;
+        private DataView? contactPersons;
         public DataView ContactPersons
         {
             get
@@ -282,8 +282,8 @@ namespace CRM.Pages.Cockpit
                 .ContinueWith(t => { ContactPersons = model.ContactPersons; });
         }
 
-        private DataRowView selectedContactPerson;
-        public DataRowView SelectedContactPerson
+        private DataRowView? selectedContactPerson;
+        public DataRowView? SelectedContactPerson
         {
             get
             {
@@ -318,7 +318,7 @@ namespace CRM.Pages.Cockpit
 
         #region Notes
 
-        private DataView notes;
+        private DataView? notes;
         public DataView Notes
         {
             get
@@ -344,8 +344,8 @@ namespace CRM.Pages.Cockpit
             //UpdateUI();
         }
 
-        private DataRowView selectedNote;
-        public DataRowView SelectedNote
+        private DataRowView? selectedNote;
+        public DataRowView? SelectedNote
         {
             get
             {
@@ -369,9 +369,9 @@ namespace CRM.Pages.Cockpit
 
             if (SelectedNote is DataRowView)
             {
-                String msg = Strings["MsgFileDoesNotExist"].ToString();
+                String msg = Strings["MsgFileDoesNotExist"].ToString()!;
                 DataRowView r = (DataRowView)SelectedNote;
-                String attachment = r[model.TblNotes.Attachment.Name].ToString();
+                String attachment = r[model.TblNotes.Attachment.Name].ToString()!;
                 if (attachment.Length != 0)
                 {
                     String pathfile = (config.PathCustomerFolders + Cid.ToString() + @"\" + attachment);

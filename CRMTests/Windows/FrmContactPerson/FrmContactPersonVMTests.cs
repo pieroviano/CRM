@@ -1,4 +1,4 @@
-using Xunit;
+﻿using Xunit;
 using CRM.Windows.FrmContactPerson;
 using System;
 using System.Collections.Generic;
@@ -64,9 +64,9 @@ namespace CRM.Windows.FrmContactPerson.Tests
             int max = 0;
             for (int i = 0; i < m.ContactPersons.Count; i++)
             {
-                if (int.Parse(m.ContactPersons[i][def.Id.Name].ToString()) > max)
+                if (int.Parse(m.ContactPersons[i][def.Id.Name].ToString()!) > max)
                 {
-                    max = int.Parse(m.ContactPersons[i][def.Id.Name].ToString());
+                    max = int.Parse(m.ContactPersons[i][def.Id.Name].ToString()!);
                     lastEntry = i;
                 }
             }

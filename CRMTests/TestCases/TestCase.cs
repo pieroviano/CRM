@@ -43,7 +43,7 @@ namespace CRMTests.TestCases
         public static void InsertTestCustomer()
         {
             DefTblCustomers def = new DefTblCustomers();
-            Dictionary<ColDef, object> map = new Dictionary<ColDef, object>();
+            Dictionary<ColDef, object?> map = new Dictionary<ColDef, object?>();
             map.Add(def.Cid, TestCustomer.cid);
             map.Add(def.Company, TestCustomer.company);
             map.Add(def.Address, TestCustomer.address);
@@ -59,7 +59,7 @@ namespace CRMTests.TestCases
         public static void InsertTestContactPerson()
         {
             DefTblContactPersons def = new DefTblContactPersons();
-            Dictionary<ColDef, object> map = new Dictionary<ColDef, object>();
+            Dictionary<ColDef, object?> map = new Dictionary<ColDef, object?>();
             map.Add(def.Id, TestContactPerson.id);
             map.Add(def.Cid, TestContactPerson.cid);
             map.Add(def.Forename, TestContactPerson.forename);
@@ -75,7 +75,7 @@ namespace CRMTests.TestCases
         public static void InsertTestNote()
         {
             DefTblNotes def = new DefTblNotes();
-            Dictionary<ColDef, object> map = new Dictionary<ColDef, object>();
+            Dictionary<ColDef, object?> map = new Dictionary<ColDef, object?>();
             map.Add(def.Id, TestNote.id);
             map.Add(def.Cid, TestNote.cid);
             map.Add(def.CreatedBy, TestNote.createdBy);

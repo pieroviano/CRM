@@ -1,4 +1,4 @@
-using Xunit;
+﻿using Xunit;
 using CRM.Windows.FrmCustomer;
 using System;
 using System.Collections.Generic;
@@ -54,9 +54,9 @@ namespace CRM.Windows.FrmCustomer.Tests
             m.LoadCustomers();
             Thread.Sleep(1000);
 
-            int cid = int.Parse(m.ExecuteScalar(String.Format("SELECT Max({0}) FROM {1};", def.Cid.Name, def.TblName)).ToString());
+            int cid = int.Parse(m.ExecuteScalar(String.Format("SELECT Max({0}) FROM {1};", def.Cid.Name, def.TblName))!.ToString()!);
 
-            DataRow dr = (from d in m.Customers.Table.AsEnumerable()
+            DataRow dr = (from d in m.Customers.Table!.AsEnumerable()
                           where d[def.Cid.Name].Equals(cid)
                           select d).First();
 
@@ -107,7 +107,7 @@ namespace CRM.Windows.FrmCustomer.Tests
             vm.City = TestCustomer.city + "2";
             vm.Country = TestCustomer.country + "2";
             vm.ContractId = TestCustomer.contractId + "2";
-            vm.ContractDate = TestCustomer.contractDate.Value.AddDays(2);
+            vm.ContractDate = TestCustomer.contractDate!.Value.AddDays(2);
 
             vm.SubmitCommand.Execute(null);
 
@@ -115,7 +115,7 @@ namespace CRM.Windows.FrmCustomer.Tests
             m.LoadCustomers();
             Thread.Sleep(1000);
 
-            DataRow dr = (from d in m.Customers.Table.AsEnumerable()
+            DataRow dr = (from d in m.Customers.Table!.AsEnumerable()
                           where d[def.Cid.Name].Equals(TestCustomer.cid)
                           select d).First();
 
@@ -127,7 +127,7 @@ namespace CRM.Windows.FrmCustomer.Tests
             Assert.Equal(dr[def.City.Name], TestCustomer.city + "2");
             Assert.Equal(dr[def.Country.Name], TestCustomer.country + "2");
             Assert.Equal(dr[def.ContractId.Name], TestCustomer.contractId + "2");
-            Assert.Equal(dr[def.ContractDate.Name], TestCustomer.contractDate.Value.AddDays(2));
+            Assert.Equal(dr[def.ContractDate.Name], TestCustomer.contractDate!.Value.AddDays(2));
 
             TestCase.CleanUp();
         }

@@ -11,7 +11,7 @@ namespace CRM.Windows.FrmCustomer
 {
     public class FrmCustomerVM : FrmBase
     {
-        public FrmCustomerVM(Window owner)
+        public FrmCustomerVM(Window? owner)
         {
             Owner = owner;
             Mode = EntryMode.New;
@@ -25,11 +25,11 @@ namespace CRM.Windows.FrmCustomer
                 Mode = EntryMode.Edit;
                 try
                 {
-                    DataRow dr = (from d in model.Customers.Table.AsEnumerable()
-                                  where d[tblDef.Cid.Name].ToString().Equals(model.Id4Edit)
+                    DataRow dr = (from d in model.Customers.Table!.AsEnumerable()
+                                  where d[tblDef.Cid.Name].ToString()!.Equals(model.Id4Edit)
                                   select d).First();
                     
-                    Cid = int.Parse(dr[tblDef.Cid.Name].ToString());
+                    Cid = int.Parse(dr[tblDef.Cid.Name].ToString()!);
                     Company = dr[tblDef.Company.Name].ToString();
                     Address = dr[tblDef.Address.Name].ToString();
                     Zip = dr[tblDef.Zip.Name].ToString();
@@ -75,8 +75,8 @@ namespace CRM.Windows.FrmCustomer
             }
         }
 
-        private String company;
-        public String Company
+        private String? company;
+        public String? Company
         {
             get
             {
@@ -91,8 +91,8 @@ namespace CRM.Windows.FrmCustomer
             }
         }
 
-        private String address;
-        public String Address
+        private String? address;
+        public String? Address
         {
             get
             {
@@ -107,8 +107,8 @@ namespace CRM.Windows.FrmCustomer
             }
         }
 
-        private String zip;
-        public String Zip
+        private String? zip;
+        public String? Zip
         {
             get
             {
@@ -123,8 +123,8 @@ namespace CRM.Windows.FrmCustomer
             }
         }
 
-        private String city;
-        public String City
+        private String? city;
+        public String? City
         {
             get
             {
@@ -138,8 +138,8 @@ namespace CRM.Windows.FrmCustomer
             }
         }
 
-        private String country;
-        public String Country
+        private String? country;
+        public String? Country
         {
             get
             {
@@ -154,8 +154,8 @@ namespace CRM.Windows.FrmCustomer
             }
         }
 
-        private String contractId;
-        public String ContractId
+        private String? contractId;
+        public String? ContractId
         {
             get
             {
@@ -190,7 +190,7 @@ namespace CRM.Windows.FrmCustomer
 
         public void Submit()
         {
-            Submit(tblDef.TblName, new Tuple<Model.ColDef, object>(tblDef.Cid, Cid));
+            Submit(tblDef.TblName, new Tuple<Model.ColDef, object?>(tblDef.Cid, Cid));
             this.CloseWindow();
         }
     }

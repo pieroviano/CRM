@@ -50,11 +50,11 @@ namespace CRM.Model
             return @"timestamp '" + date.Year.ToString("0000") + "-" + date.Month.ToString("00") + "-" + date.Day.ToString("00") + " " + date.Hour.ToString("00") + ":" + date.Minute.ToString("00") + ":" + date.Second.ToString("00") + @"'";
         }
 
-        public static String ConvertToSql(ColTypes type, object value)
+        public static String ConvertToSql(ColTypes type, object? value)
         {
             String sql = "";
 
-            if (value == null || value.ToString().Equals(""))
+            if (value == null || value.ToString()!.Equals(""))
             {
                 sql = "NULL";
             }
@@ -63,16 +63,16 @@ namespace CRM.Model
                 switch (type)
                 {
                     case ColTypes.Text:
-                        sql = "'" + value.ToString().Replace("'", "") + "'";
+                        sql = "'" + value.ToString()!.Replace("'", "") + "'";
                         break;
                     case ColTypes.Numeric:
-                        sql = value.ToString();
+                        sql = value.ToString()!;
                         break;
                     case ColTypes.Date:
                         sql = DateToSql((DateTime)value);
                         break;
                     case ColTypes.Boolean:
-                        sql = value.ToString();
+                        sql = value.ToString()!;
                         break;
                 }
             }
@@ -80,7 +80,7 @@ namespace CRM.Model
             return sql;
         }
 
-        public static String BuildInsert(String tblName, Dictionary<ColDef, object> map)
+        public static String BuildInsert(String tblName, Dictionary<ColDef, object?> map)
         {
             String columns ="", values = "";
             
@@ -96,7 +96,7 @@ namespace CRM.Model
             return "INSERT INTO " + tblName + "(" + columns + ") VALUES(" + values + ");";
         }
 
-        public static String BuildUpdate(String tblName, Dictionary<ColDef, object> map, Tuple<ColDef, object> id)
+        public static String BuildUpdate(String tblName, Dictionary<ColDef, object?> map, Tuple<ColDef, object?> id)
         {
             String sql = "UPDATE " + tblName + " SET ";
 

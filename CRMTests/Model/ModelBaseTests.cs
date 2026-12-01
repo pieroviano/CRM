@@ -21,7 +21,7 @@ namespace CRM.Model.Tests
         [Fact()]
         public void LoadTableTest()
         {
-            DataView dv = null;
+            DataView? dv = null;
             mb.LoadTable(out dv, "SELECT * FROM customers");
             Assert.True(dv != null);
         }
@@ -29,8 +29,8 @@ namespace CRM.Model.Tests
         [Fact()]
         public void ExecuteScalarTest()
         {
-            object o = mb.ExecuteScalar("SELECT Count(*) FROM customers;");
-            Assert.True((long)o >= 0);
+            object? o = mb.ExecuteScalar("SELECT Count(*) FROM customers;");
+            Assert.True((long)o! >= 0);
         }
 
         [Fact()]
@@ -39,15 +39,15 @@ namespace CRM.Model.Tests
             string sqlLastId = "SELECT Max(cid) AS last_id FROM customers";
 
             long cid = 0;
-            long.TryParse(mb.ExecuteScalar(sqlLastId).ToString(), out cid);
+            long.TryParse(mb.ExecuteScalar(sqlLastId)!.ToString(), out cid);
             cid++;
 
             mb.ExecuteActionQuery("INSERT INTO customers(cid) VALUES(" + cid.ToString("0") + ")");
-            Assert.True(cid == long.Parse(mb.ExecuteScalar(sqlLastId).ToString()));
+            Assert.True(cid == long.Parse(mb.ExecuteScalar(sqlLastId)!.ToString()!));
 
             mb.ExecuteActionQuery("DELETE FROM customers WHERE cid = " + cid.ToString("0"));
             cid--;
-            Assert.True(cid == long.Parse(mb.ExecuteScalar(sqlLastId).ToString()));
+            Assert.True(cid == long.Parse(mb.ExecuteScalar(sqlLastId)!.ToString()!));
         }
     }
 }

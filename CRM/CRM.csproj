@@ -8,6 +8,7 @@
 		<Product>CRM</Product>
 		<Copyright>Copyright ©  2017</Copyright>
 		<UseWPF>true</UseWPF>
+		<Nullable>enable</Nullable>
 		<NoWarn>$(NoWarn);MSB3243;</NoWarn>
 	</PropertyGroup>
 	<PropertyGroup>

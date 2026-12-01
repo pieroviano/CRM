@@ -11,7 +11,7 @@ namespace CRM.Windows.FrmContactPerson
 {
     public class FrmContactPersonVM : FrmBase
     {
-        public FrmContactPersonVM(Window owner)
+        public FrmContactPersonVM(Window? owner)
         {
             Owner = owner;
             Mode = EntryMode.New;
@@ -25,12 +25,12 @@ namespace CRM.Windows.FrmContactPerson
                 Mode = EntryMode.Edit;
                 try
                 {
-                    DataRow dr = (from d in model.ContactPersons.Table.AsEnumerable()
-                                  where d[tblDef.Id.Name].ToString().Equals(model.Id4Edit)
+                    DataRow dr = (from d in model.ContactPersons.Table!.AsEnumerable()
+                                  where d[tblDef.Id.Name].ToString()!.Equals(model.Id4Edit)
                                   select d).First();
 
-                    Id = int.Parse(dr[tblDef.Id.Name].ToString());
-                    Cid = int.Parse(dr[tblDef.Cid.Name].ToString());
+                    Id = int.Parse(dr[tblDef.Id.Name].ToString()!);
+                    Cid = int.Parse(dr[tblDef.Cid.Name].ToString()!);
                     Forename = dr[tblDef.Forename.Name].ToString();
                     Surname = dr[tblDef.Surname.Name].ToString();
                     Gender = dr[tblDef.Gender.Name].ToString();
@@ -95,8 +95,8 @@ namespace CRM.Windows.FrmContactPerson
             }
         }
 
-        private String forename;
-        public String Forename
+        private String? forename;
+        public String? Forename
         {
             get
             {
@@ -111,8 +111,8 @@ namespace CRM.Windows.FrmContactPerson
             }
         }
 
-        private String surname;
-        public String Surname
+        private String? surname;
+        public String? Surname
         {
             get
             {
@@ -127,8 +127,8 @@ namespace CRM.Windows.FrmContactPerson
             }
         }
 
-        private String gender;
-        public String Gender
+        private String? gender;
+        public String? Gender
         {
             get
             {
@@ -137,7 +137,7 @@ namespace CRM.Windows.FrmContactPerson
 
             set
             {
-                if ( !(value.ToString().Equals("m") || value.ToString().Equals("f")) )
+                if ( !(value!.ToString()!.Equals("m") || value.ToString()!.Equals("f")) )
                 {
                     value = "";
                 }
@@ -147,8 +147,8 @@ namespace CRM.Windows.FrmContactPerson
             }
         }
 
-        private String email;
-        public String Email
+        private String? email;
+        public String? Email
         {
             get
             {
@@ -163,8 +163,8 @@ namespace CRM.Windows.FrmContactPerson
             }
         }
 
-        private String phone;
-        public string Phone
+        private String? phone;
+        public string? Phone
         {
             get
             {
@@ -199,7 +199,7 @@ namespace CRM.Windows.FrmContactPerson
 
         public void Submit()
         {                        
-            Submit(tblDef.TblName, new Tuple<Model.ColDef, object>(tblDef.Id, Id));
+            Submit(tblDef.TblName, new Tuple<Model.ColDef, object?>(tblDef.Id, Id));
             this.CloseWindow();
         }
     }

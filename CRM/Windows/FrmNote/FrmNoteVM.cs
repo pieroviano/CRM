@@ -12,7 +12,7 @@ namespace CRM.Windows.FrmNote
 {
     public class FrmNoteVM : FrmBase
     {
-        public FrmNoteVM(Window owner)
+        public FrmNoteVM(Window? owner)
         {
             Owner = owner;
             Mode = EntryMode.New;
@@ -26,12 +26,12 @@ namespace CRM.Windows.FrmNote
                 Mode = EntryMode.Edit;
                 try
                 {
-                    DataRow dr = (from d in model.Notes.Table.AsEnumerable()
-                                  where d[tblDef.Id.Name].ToString().Equals(model.Id4Edit)
+                    DataRow dr = (from d in model.Notes.Table!.AsEnumerable()
+                                  where d[tblDef.Id.Name].ToString()!.Equals(model.Id4Edit)
                                   select d).First();
 
-                    Id = int.Parse(dr[tblDef.Id.Name].ToString());
-                    Cid = int.Parse(dr[tblDef.Cid.Name].ToString());
+                    Id = int.Parse(dr[tblDef.Id.Name].ToString()!);
+                    Cid = int.Parse(dr[tblDef.Cid.Name].ToString()!);
                     CreatedBy = dr[tblDef.CreatedBy.Name].ToString();
                     EntryDate = dr[tblDef.EntryDate.Name] as DateTime?;
                     Memo = dr[tblDef.Memo.Name].ToString();
@@ -103,8 +103,8 @@ namespace CRM.Windows.FrmNote
             }
         }
 
-        private String createdBy;
-        public string CreatedBy
+        private String? createdBy;
+        public string? CreatedBy
         {
             get
             {
@@ -143,8 +143,8 @@ namespace CRM.Windows.FrmNote
             }
         }
 
-        private String memo;
-        public string Memo
+        private String? memo;
+        public string? Memo
         {
             get
             {
@@ -159,8 +159,8 @@ namespace CRM.Windows.FrmNote
             }
         }
 
-        private String category;
-        public string Category
+        private String? category;
+        public string? Category
         {
             get
             {
@@ -175,8 +175,8 @@ namespace CRM.Windows.FrmNote
             }
         }
 
-        private String attachment;
-        public string Attachment
+        private String? attachment;
+        public string? Attachment
         {
             get
             {
@@ -191,8 +191,8 @@ namespace CRM.Windows.FrmNote
             }
         }
 
-        private String pathSrcAttachment;
-        public String PathSrcAttachment
+        private String? pathSrcAttachment;
+        public String? PathSrcAttachment
         {
             get
             {
@@ -214,7 +214,7 @@ namespace CRM.Windows.FrmNote
             if (CreatedBy == null) { CreatedBy = System.Environment.UserName; }
             if (EntryDate == null) { EntryDate = DateTime.Now; }
 
-            Submit(tblDef.TblName, new Tuple<Model.ColDef, object>(tblDef.Id, Id));
+            Submit(tblDef.TblName, new Tuple<Model.ColDef, object?>(tblDef.Id, Id));
 
             this.CloseWindow();
         }

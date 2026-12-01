@@ -10,7 +10,7 @@ namespace CRM
 {
     public class ViewModelBaseCloseableWindow : ViewModelBase
     {
-        protected Window Owner { get; set; }
+        protected Window? Owner { get; set; }
 
         protected void CloseWindow()
         {

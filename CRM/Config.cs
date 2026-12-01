@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
 using System.IO;
+using System.Diagnostics.CodeAnalysis;
 using System.Windows;
 
 namespace CRM
@@ -17,38 +18,39 @@ namespace CRM
             config = this;
         }
 
-        private static Config config;
+        private static Config? config;
         public static Config GetConfig()
         {
             if (config == null)
             {
                 new Config();
             }
-            return config;
+            return config!; // set by the constructor
         }
 
+        [MemberNotNull(nameof(Language), nameof(Strings), nameof(ConnectionString), nameof(PathCustomerFolders))]
         private void LoadConfig()
         {            
             XmlDocument xdoc = new XmlDocument();
             xdoc.Load("Config.xml");
 
-            Language = xdoc.SelectSingleNode("//language").InnerText;
+            Language = xdoc.SelectSingleNode("//language")!.InnerText;
             SetStringsDictionary();
 
-            ConnectionString = "Server=" + xdoc.SelectSingleNode("//connectionString/server").InnerText + ";"
-                + "User Id=" + xdoc.SelectSingleNode("//connectionString/user").InnerText + ";"
-                + "Password=" + xdoc.SelectSingleNode("//connectionString/password").InnerText + ";"
-                + "Database=" + xdoc.SelectSingleNode("//connectionString/databaseName").InnerText + ";";
+            ConnectionString = "Server=" + xdoc.SelectSingleNode("//connectionString/server")!.InnerText + ";"
+                + "User Id=" + xdoc.SelectSingleNode("//connectionString/user")!.InnerText + ";"
+                + "Password=" + xdoc.SelectSingleNode("//connectionString/password")!.InnerText + ";"
+                + "Database=" + xdoc.SelectSingleNode("//connectionString/databaseName")!.InnerText + ";";
 
             // get path for file folders of customers and close application if path does not exist.
-            PathCustomerFolders = xdoc.SelectSingleNode("//pathCustomerFolders").InnerText;
+            PathCustomerFolders = xdoc.SelectSingleNode("//pathCustomerFolders")!.InnerText;
             if ( !(PathCustomerFolders.EndsWith(@"\") || PathCustomerFolders.EndsWith(@"/")) )
             {
                 PathCustomerFolders += @"\";
             }
             if(!Directory.Exists(PathCustomerFolders))
             {
-                MessageBox.Show(String.Format(@Strings["MsgConfigPathDoesNotExist"].ToString(), PathCustomerFolders));
+                MessageBox.Show(String.Format(@Strings["MsgConfigPathDoesNotExist"].ToString()!, PathCustomerFolders));
                 Environment.Exit(0);            
             }                        
         }
@@ -63,6 +65,7 @@ namespace CRM
         /// <summary>
         /// Set resource dictionary for strings.
         /// </summary>        
+        [MemberNotNull(nameof(Strings))]
         private void SetStringsDictionary()
         {
             String dic = "";            

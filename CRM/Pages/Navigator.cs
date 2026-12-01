@@ -11,8 +11,8 @@ namespace CRM.Pages
 {
     class Navigator
     {
-        private static Start.Start start;
-        public static Start.Start StartPage
+        private static Start.Start? start;
+        public static Start.Start? StartPage
         {
             get
             {
@@ -32,7 +32,7 @@ namespace CRM.Pages
             App.Current.MainWindow.Content = start;
         }
 
-        private static ListOfCustomers.ListOfCustomers listOfCustomers;
+        private static ListOfCustomers.ListOfCustomers? listOfCustomers;
         public static void ListOfCustomers()
         {
             if (listOfCustomers == null)
@@ -42,7 +42,7 @@ namespace CRM.Pages
             App.Current.MainWindow.Content = listOfCustomers;
         }
 
-        private static Cockpit.Cockpit cockpit;
+        private static Cockpit.Cockpit? cockpit;
         public static void Cockpit()
         {
             if (cockpit == null)
@@ -51,7 +51,7 @@ namespace CRM.Pages
             }
             App.Current.MainWindow.Content = cockpit;
         }
-        public static void CockpitWithCid(String cid)
+        public static void CockpitWithCid(String? cid)
         {
             if (cid == null || cid.Equals(""))
             {

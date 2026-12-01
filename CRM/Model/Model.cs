@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -18,7 +19,7 @@ namespace CRM.Model
             Tasks = new List<IAsyncResult>();
         }
 
-        private static Model model;
+        private static Model? model;
         public static Model GetModel()
         {
             if (model == null)
@@ -33,7 +34,7 @@ namespace CRM.Model
         public DefTblContactPersons TblContactPersons { get; private set; }
         public SqlStatements Sql { get; private set; }
 
-        private DataView customers;
+        private DataView? customers;
         public DataView Customers
         {
             get
@@ -49,12 +50,13 @@ namespace CRM.Model
                 customers = value;
             }
         }
+        [MemberNotNull(nameof(customers))]
         public void LoadCustomers()
         {
             LoadTable(out customers, Sql.Customers);
         }
 
-        private DataView contactPersons;
+        private DataView? contactPersons;
         public DataView ContactPersons
         {
             get
@@ -70,12 +72,13 @@ namespace CRM.Model
                 contactPersons = value;
             }
         }
+        [MemberNotNull(nameof(contactPersons))]
         public void LoadContactPersons(int cid)
         {
             LoadTable(out contactPersons, Sql.ContactPersonsById.Replace("XXX", cid.ToString()));
         }
 
-        private DataView notes;
+        private DataView? notes;
         public DataView Notes
         {
             get
@@ -91,6 +94,7 @@ namespace CRM.Model
                 notes = value;
             }
         }
+        [MemberNotNull(nameof(notes))]
         public void LoadNotes(int cid)
         {
             LoadTable(out notes, Sql.NotesById.Replace("XXX", cid.ToString()));
@@ -119,7 +123,7 @@ namespace CRM.Model
         /// Used to pass id of record to be edited to a form.
         /// If new entry is desired pass null.
         /// </summary>
-        public String Id4Edit { get; set; }
+        public String? Id4Edit { get; set; }
 
         public List<IAsyncResult> Tasks { get; set; }
     }

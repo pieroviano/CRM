@@ -20,7 +20,7 @@ namespace CRM.CustomControls
     {
         #region Properties & fields
 
-        private Dictionary<String, String> filters = new Dictionary<string, string>();
+        private Dictionary<String, String?> filters = new Dictionary<string, string?>();
         private Dictionary<String, String> types = new Dictionary<string, string>();
         private ObservableCollection<DataGridColumn> ignorableColumns = new ObservableCollection<DataGridColumn>();
         public ObservableCollection<DataGridColumn> IgnorableColumns
@@ -47,11 +47,11 @@ namespace CRM.CustomControls
             AutoGeneratingColumn += new EventHandler<DataGridAutoGeneratingColumnEventArgs>(HideColumn);
         }
 
-        void FormatDateColumn(object sender, DataGridAutoGeneratingColumnEventArgs e)
+        void FormatDateColumn(object? sender, DataGridAutoGeneratingColumnEventArgs e)
         {
             if (e.PropertyType == typeof(DateTime))
             {
-                DataGridTextColumn col = e.Column as DataGridTextColumn;
+                DataGridTextColumn? col = e.Column as DataGridTextColumn;
                 if (col != null)
                 {
                     col.Binding.StringFormat = "{0:dd.MM.yyyy HH:mm:ss}";
@@ -59,11 +59,11 @@ namespace CRM.CustomControls
             }
         }
 
-        void HideColumn(object sender, DataGridAutoGeneratingColumnEventArgs e)
+        void HideColumn(object? sender, DataGridAutoGeneratingColumnEventArgs e)
         {
             foreach (DataGridColumn ic in IgnorableColumns)
             {
-                if (e.Column.Header != null && e.Column.Header.ToString().Equals(ic.Header.ToString()))
+                if (e.Column.Header != null && e.Column.Header.ToString()!.Equals(ic.Header.ToString()))
                 {
                     e.Column.Visibility = System.Windows.Visibility.Hidden;
                     break;
@@ -83,9 +83,9 @@ namespace CRM.CustomControls
             filters.Clear();
             foreach (DataGridColumn c in this.Columns)
             {
-                if (!filters.ContainsKey(c.Header.ToString()))
+                if (!filters.ContainsKey(c.Header.ToString()!))
                 {
-                    filters.Add(c.Header.ToString(), null);
+                    filters.Add(c.Header.ToString()!, null);
                 }
             }
         }
@@ -140,9 +140,9 @@ namespace CRM.CustomControls
                 ((DataView)this.ItemsSource).RowFilter = BuildFilterTerm();
                 foreach (DataGridColumn c in this.Columns)
                 {
-                    if (filters[c.Header.ToString()] != null)
+                    if (filters[c.Header.ToString()!] != null)
                     {
-                        GetHeader(c, this).Background = filteredBrush;
+                        GetHeader(c, this)!.Background = filteredBrush;
                     }
                 }
             }
@@ -176,7 +176,7 @@ namespace CRM.CustomControls
 
             foreach (DataGridColumn c in this.Columns)
             {
-                DataGridColumnHeader ch = GetHeader(c, this);
+                DataGridColumnHeader? ch = GetHeader(c, this);
                 if (ch != null)
                 {
                     ch.Background = unfilteredBrush;
@@ -197,34 +197,34 @@ namespace CRM.CustomControls
 
         #region Creation of Column Headers
 
-        Brush unfilteredBrush = null;
+        Brush? unfilteredBrush = null;
         Brush filteredBrush = new LinearGradientBrush(Color.FromArgb(0, 251, 189, 33), Color.FromArgb(255, 251, 189, 33), 90.0);
 
         private void SetUpColumnHeaders() // if DataGridColumnHeader only has to be created one time
         {
             foreach (DataGridColumn c in this.Columns)
             {
-                DataGridColumnHeader headerObj = GetHeader(c, this);
+                DataGridColumnHeader? headerObj = GetHeader(c, this);
                 if (headerObj != null)
                 {
-                    headerObj.ContextMenu = new TblContextMenu(c.Header.ToString(), this, headerObj);
+                    headerObj.ContextMenu = new TblContextMenu(c.Header.ToString()!, this, headerObj);
                 }
             }
         }
 
-        void TableControlDv_LayoutUpdated(object sender, EventArgs e) // if DataGridColumnHeader doesn't need to be updated every time
+        void TableControlDv_LayoutUpdated(object? sender, EventArgs e) // if DataGridColumnHeader doesn't need to be updated every time
         {
             SetUpColumnHeaders();
             ReapplyFilter();
         }
 
-        private DataGridColumnHeader GetHeader(DataGridColumn column, DependencyObject reference)
+        private DataGridColumnHeader? GetHeader(DataGridColumn column, DependencyObject reference)
         {
             for (int i = 0; i < VisualTreeHelper.GetChildrenCount(reference); i++)
             {
                 DependencyObject child = VisualTreeHelper.GetChild(reference, i);
 
-                DataGridColumnHeader colHeader = child as DataGridColumnHeader;
+                DataGridColumnHeader? colHeader = child as DataGridColumnHeader;
                 if ((colHeader != null) && (colHeader.Column == column))
                 {
                     return colHeader;
@@ -348,9 +348,9 @@ namespace CRM.CustomControls
 
             #region Date Filter
 
-            MenuItem miDateFilter;
-            DatePicker startDatePicker;
-            DatePicker endDatePicker;
+            MenuItem? miDateFilter;
+            DatePicker startDatePicker = null!; // created in CreateDateFilter before any handler can run
+            DatePicker endDatePicker = null!;
             private void CreateDateFilter()
             {
                 // create date pickers
@@ -396,17 +396,17 @@ namespace CRM.CustomControls
             }
             private String CreateFilterExpressionFromDatePickers()
             {
-                String expr = " >='" + startDatePicker.SelectedDate + "' AND [" + colName + "] <'" + ((DateTime)endDatePicker.SelectedDate).AddDays(1).Date + "'";
+                String expr = " >='" + startDatePicker.SelectedDate + "' AND [" + colName + "] <'" + ((DateTime)endDatePicker.SelectedDate!).AddDays(1).Date + "'";
                 return expr;
             }
-            void startDatePicker_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+            void startDatePicker_SelectedDateChanged(object? sender, SelectionChangedEventArgs e)
             {
                 if (endDatePicker.SelectedDate == null || startDatePicker.SelectedDate > endDatePicker.SelectedDate)
                 {
                     endDatePicker.SelectedDate = startDatePicker.SelectedDate;
                 }
             }
-            void endDatePicker_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+            void endDatePicker_SelectedDateChanged(object? sender, SelectionChangedEventArgs e)
             {
                 if (startDatePicker.SelectedDate == null || endDatePicker.SelectedDate < startDatePicker.SelectedDate)
                 {
@@ -430,7 +430,7 @@ namespace CRM.CustomControls
 
             #region TreeView
 
-            public TreeView tv;
+            public TreeView tv = null!; // created in CreateTreeView before any handler can run
             private void CreateTreeViewButton()
             {
                 // check if column is part of data view
@@ -463,7 +463,7 @@ namespace CRM.CustomControls
 
                 tv = new TreeView();
 
-                IEnumerable<String> list = (from r in ((DataView)tblControl.ItemsSource).Table.AsEnumerable()
+                IEnumerable<String> list = (from r in ((DataView)tblControl.ItemsSource).Table!.AsEnumerable()
                                             select r[colName].ToString()).Distinct();
 
                 CheckBox cbAll = new CheckBox();

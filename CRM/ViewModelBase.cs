@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using System.Windows;
 
@@ -17,15 +18,15 @@ namespace CRM
         }
             
 
-        public string DisplayName { set; get; }
+        public string? DisplayName { set; get; }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         protected virtual void OnPropertyChanged(string propertyName)
         {
             this.VerifyPropertyName(propertyName);
 
-            PropertyChangedEventHandler handler = this.PropertyChanged;
+            PropertyChangedEventHandler? handler = this.PropertyChanged;
 
             if (handler != null)
             {
@@ -67,6 +68,7 @@ namespace CRM
             {
                 return strings;
             }
+            [MemberNotNull(nameof(strings))]
             private set
             {
                 strings = value;

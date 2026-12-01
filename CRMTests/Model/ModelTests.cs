@@ -15,7 +15,7 @@ namespace CRM.Model.Tests
         public void LoadCustomersTest()
         {
             Model m = Model.GetModel();
-            DataView dv = null;
+            DataView? dv = null;
             dv = m.Customers;
             Assert.True(dv != null);
         }
@@ -24,7 +24,7 @@ namespace CRM.Model.Tests
         public void LoadContactPersonsTest()
         {
             Model m = Model.GetModel();
-            DataView dv = null;
+            DataView? dv = null;
             dv = m.ContactPersons;
             Assert.True(dv != null);
         }
@@ -33,7 +33,7 @@ namespace CRM.Model.Tests
         public void LoadNotesTest()
         {
             Model m = Model.GetModel();
-            DataView dv = null;
+            DataView? dv = null;
             dv = m.Notes;
             Assert.True(dv != null);
         }

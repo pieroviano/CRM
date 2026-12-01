@@ -10,10 +10,10 @@ namespace CRM
 {
     class RelayCommand : ICommand
     {
-        readonly Action<object> execute;
-        readonly Predicate<object> canExecute;
+        readonly Action<object?> execute;
+        readonly Predicate<object>? canExecute;
 
-        public RelayCommand(Action<object> execute, Predicate<object> canExecute)
+        public RelayCommand(Action<object?> execute, Predicate<object>? canExecute)
         {
             if (execute == null)
             {
@@ -24,16 +24,16 @@ namespace CRM
             this.canExecute = canExecute;
         }
 
-        public RelayCommand(Action<object> execute) : this(execute, null)
+        public RelayCommand(Action<object?> execute) : this(execute, null)
         { }
 
         [DebuggerStepThrough]
-        public bool CanExecute(object parameter)
+        public bool CanExecute(object? parameter)
         {
-            return parameter == null ? true : canExecute(parameter);
+            return parameter == null ? true : canExecute!(parameter); // null canExecute throws, as before
         }
 
-        public event EventHandler CanExecuteChanged
+        public event EventHandler? CanExecuteChanged
         {
             add
             {
@@ -45,7 +45,7 @@ namespace CRM
             }
         }
 
-        public void Execute(object parameter)
+        public void Execute(object? parameter)
         {
             execute(parameter);
         }
