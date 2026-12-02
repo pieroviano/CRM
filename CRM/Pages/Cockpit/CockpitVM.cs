@@ -424,7 +424,15 @@ namespace CRM.Pages.Cockpit
             {
                 Directory.CreateDirectory(path);
             }
-            System.Diagnostics.Process.Start(path);
+
+            try
+            {
+                System.Diagnostics.Process.Start(path);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.ToString());
+            }
         }
 
         #endregion // Notes
