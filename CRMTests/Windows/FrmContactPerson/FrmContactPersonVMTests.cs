@@ -8,7 +8,6 @@ using System.Threading.Tasks;
 using CRMTests.TestCases;
 using CRM.Model;
 using CRM.Pages.Cockpit;
-using System.Windows;
 using System.Threading;
 using System.Data;
 

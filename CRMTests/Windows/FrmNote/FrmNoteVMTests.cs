@@ -117,7 +117,7 @@ namespace CRM.Windows.FrmNote.Tests
         }
 
         [Fact()]
-        public void CopyAttachmentTest()
+        public async Task CopyAttachmentTest()
         {
             // set up
             String srcPath = Config.GetConfig().PathCustomerFolders + "test";
@@ -145,7 +145,7 @@ namespace CRM.Windows.FrmNote.Tests
             vm.PathSrcAttachment = srcPath + @"\";
             vm.Attachment = TestNote.attachment;
 
-            vm.CopyAttachment();
+            await vm.CopyAttachment();
             Thread.Sleep(1000);
 
             Assert.True(File.Exists(dstPathFile));
