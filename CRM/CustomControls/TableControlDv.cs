@@ -39,10 +39,8 @@ namespace CRM.CustomControls
 
         public TableControlDv()
         {
-#if !DEBUG  // These lines cause XAML-Editor to be unable to render xaml in VS2010. Therefore they are only compild in release builds. In order to debug filter comment preprocessor directive out.
             Loaded += new RoutedEventHandler(SetUpColumns);
-            LayoutUpdated += new EventHandler(TableControlDv_LayoutUpdated);      
-#endif
+            LayoutUpdated += new EventHandler(TableControlDv_LayoutUpdated);
             AutoGeneratingColumn += new EventHandler<DataGridAutoGeneratingColumnEventArgs>(FormatDateColumn);
             AutoGeneratingColumn += new EventHandler<DataGridAutoGeneratingColumnEventArgs>(HideColumn);
         }
