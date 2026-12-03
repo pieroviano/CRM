@@ -1,13 +1,17 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<TargetFramework>net10.0-windows</TargetFramework>
-		<ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
-		<AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+		<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+		<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<PlatformTarget>x64</PlatformTarget>
+		<UseWinUI>true</UseWinUI>
+		<WindowsPackageType>None</WindowsPackageType>
+		<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+		<EnableMsixTooling>true</EnableMsixTooling>
 		<AssemblyTitle>CRM</AssemblyTitle>
 		<Product>CRM</Product>
-		<Copyright>Copyright ©  2017</Copyright>
-		<UseWPF>true</UseWPF>
+		<Copyright>Copyright Â©  2017</Copyright>
 		<Nullable>enable</Nullable>
 		<NoWarn>$(NoWarn);MSB3243;</NoWarn>
 	</PropertyGroup>
@@ -16,39 +20,28 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
+		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
 		<PackageReference Include="Npgsql" Version="11.0.0" />
-	</ItemGroup>
-	<ItemGroup>
-		<Compile Update="Properties\Resources.Designer.cs">
-			<AutoGen>True</AutoGen>
-			<DesignTime>True</DesignTime>
-			<DependentUpon>Resources.resx</DependentUpon>
-		</Compile>
-		<Compile Update="Properties\Settings.Designer.cs">
-			<AutoGen>True</AutoGen>
-			<DependentUpon>Settings.settings</DependentUpon>
-			<DesignTimeSharedInput>True</DesignTimeSharedInput>
-		</Compile>
-		<EmbeddedResource Update="Properties\Resources.resx">
-			<Generator>ResXFileCodeGenerator</Generator>
-			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
-		</EmbeddedResource>
-		<None Include="Properties\Settings.settings">
-			<Generator>SettingsSingleFileGenerator</Generator>
-			<LastGenOutput>Settings.Designer.cs</LastGenOutput>
-		</None>
 	</ItemGroup>
 	<ItemGroup>
 		<Content Include="Config.xml">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
-			<SubType>Designer</SubType>
 		</Content>
 		<None Include="Resources\Icon.ico" />
-		<Resource Include="Resources\PaperClip.jpg">
+		<!-- String tables are data, parsed at runtime; not XAML pages. -->
+		<Page Remove="Resources\Strings*.xaml" />
+		<EmbeddedResource Include="Resources\Strings*.xaml" />
+		<Content Include="Resources\PaperClip.jpg">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
-		</Resource>
-		<Resource Include="Resources\Search-icon.png">
+		</Content>
+		<Content Include="Resources\Search-icon.png">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
-		</Resource>
+		</Content>
+	</ItemGroup>
+	<!-- M1-TEMP -->
+	<ItemGroup>
+		<Compile Remove="Pages\Cockpit\**;Pages\ListOfCustomers\**;Windows\**;CustomControls\**" />
+		<Page Remove="Pages\Cockpit\**;Pages\ListOfCustomers\**;Windows\**;CustomControls\**" />
 	</ItemGroup>
 </Project>

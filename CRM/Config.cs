@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 using System.Xml;
 using System.IO;
 using System.Diagnostics.CodeAnalysis;
-using System.Windows;
+using System.Reflection;
+using System.Xml.Linq;
 
 namespace CRM
 {
@@ -50,7 +51,7 @@ namespace CRM
             }
             if(!Directory.Exists(PathCustomerFolders))
             {
-                MessageBox.Show(String.Format(@Strings["MsgConfigPathDoesNotExist"].ToString()!, PathCustomerFolders));
+                Notifier.ShowMessageBlocking(String.Format(@Strings["MsgConfigPathDoesNotExist"].ToString()!, PathCustomerFolders));
                 Environment.Exit(0);            
             }                        
         }
@@ -61,9 +62,9 @@ namespace CRM
 
         public String Language { get; private set; }
 
-        public ResourceDictionary Strings { get; private set; }
+        public Dictionary<string, object> Strings { get; private set; }
         /// <summary>
-        /// Set resource dictionary for strings.
+        /// Load the string table for the configured language from the embedded StringsXxx.xaml data files.
         /// </summary>        
         [MemberNotNull(nameof(Strings))]
         private void SetStringsDictionary()
@@ -81,7 +82,17 @@ namespace CRM
                     dic = "StringsDefault.xaml";
                     break;
             }
-            Strings = (ResourceDictionary)Application.LoadComponent(new Uri("/CRM;component/Resources/" + dic, UriKind.RelativeOrAbsolute));            
+            using Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("CRM.Resources." + dic)!;
+            XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+            Strings = new Dictionary<string, object>();
+            foreach (XElement e in XDocument.Load(stream).Root!.Elements())
+            {
+                string? key = (string?)e.Attribute(x + "Key");
+                if (key != null)
+                {
+                    Strings[key] = e.Value;
+                }
+            }
         }
 
     }

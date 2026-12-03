@@ -7,7 +7,7 @@ using System.Windows.Input;
 
 namespace CRM.Pages.Start
 {
-    class StartVM : ViewModelBase
+    public class StartVM : ViewModelBase
     {
         Model.Model model = Model.Model.GetModel();
 

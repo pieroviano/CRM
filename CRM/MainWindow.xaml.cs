@@ -1,32 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using Microsoft.UI.Windowing;
+using Microsoft.UI.Xaml;
+using System;
 
 namespace CRM
 {
-    /// <summary>
-    /// Interaktionslogik für MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+    public sealed partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+            WindowHelper.Resize(this, 1225, 650);
+            WindowHelper.TrackActive(this);
+            AppWindow.Closing += AppWindow_Closing;
             Model.Model.GetModel().LoadAllTablesAsync();
         }
 
-        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        private void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs e)
         {
             foreach (IAsyncResult ar in Model.Model.GetModel().Tasks)
             {
@@ -34,7 +23,7 @@ namespace CRM
                 {
                     e.Cancel = true;
                 }
-            }            
+            }
         }
     }
 }

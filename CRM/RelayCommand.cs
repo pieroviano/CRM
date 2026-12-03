@@ -35,14 +35,15 @@ namespace CRM
 
         public event EventHandler? CanExecuteChanged
         {
-            add
-            {
-                CommandManager.RequerySuggested += value;
-            }
-            remove
-            {
-                CommandManager.RequerySuggested -= value;
-            }
+            add { canExecuteChanged += value; }
+            remove { canExecuteChanged -= value; }
+        }
+
+        private EventHandler? canExecuteChanged;
+
+        public void RaiseCanExecuteChanged()
+        {
+            canExecuteChanged?.Invoke(this, EventArgs.Empty);
         }
 
         public void Execute(object? parameter)

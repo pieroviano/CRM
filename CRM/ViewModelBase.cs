@@ -6,7 +6,6 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
-using System.Windows;
 
 namespace CRM
 {
@@ -31,7 +30,7 @@ namespace CRM
             if (handler != null)
             {
                 var e = new PropertyChangedEventArgs(propertyName);
-                handler(this, e);
+                UiDispatcher.Post(() => handler(this, e)); // WinUI requires the UI thread
             }
         }
 
@@ -61,8 +60,8 @@ namespace CRM
         public void Dispose()
         { }
 
-        private ResourceDictionary strings;
-        public ResourceDictionary Strings
+        private Dictionary<string, object> strings;
+        public Dictionary<string, object> Strings
         {
             get
             {

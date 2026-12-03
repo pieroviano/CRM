@@ -4,7 +4,6 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows;
 using Npgsql;
 
 namespace CRM.Model
@@ -68,7 +67,7 @@ namespace CRM.Model
             }
             catch(Exception e)
             {
-                MessageBox.Show(e.Message + "\n\n" + e.StackTrace);
+                Notifier.ShowMessage(e.Message + "\n\n" + e.StackTrace);
             }
             finally
             {
@@ -107,7 +106,7 @@ namespace CRM.Model
             }
             msg += e.Message + "\n\nQuelle: " + e.Source + "\n\nStackTrace: " + e.StackTrace;
             
-            MessageBox.Show(msg);
+            Notifier.ShowMessage(msg);
         }
         public void PrintError(Exception e)
         {

@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows;
 
 namespace CRM
 {
@@ -62,7 +61,7 @@ namespace CRM
             }
             catch(Exception e)
             {
-                MessageBox.Show("Submit failed.\n" + e.Message + "\n" + e.StackTrace);
+                Notifier.ShowMessage("Submit failed.\n" + e.Message + "\n" + e.StackTrace);
             }
         }
     }
