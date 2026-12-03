@@ -19,6 +19,12 @@ namespace CRM
             window.AppWindow.Resize(new global::Windows.Graphics.SizeInt32((int)(width * scale), (int)(height * scale)));
         }
 
+        /// <summary>Sets the title bar and taskbar icon to Resources\Icon.ico from the output folder.</summary>
+        public static void SetIcon(Window window)
+        {
+            window.AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "Resources", "Icon.ico"));
+        }
+
         /// <summary>Keeps <see cref="App.ActiveWindow"/> current for dialogs.</summary>
         public static void TrackActive(Window window)
         {

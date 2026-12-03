@@ -11,6 +11,7 @@ namespace CRM
             InitializeComponent();
             WindowHelper.Resize(this, 1225, 650);
             WindowHelper.TrackActive(this);
+            WindowHelper.SetIcon(this);
             AppWindow.Closing += AppWindow_Closing;
             Model.Model.GetModel().LoadAllTablesAsync();
         }

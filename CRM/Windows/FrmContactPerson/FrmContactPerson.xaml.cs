@@ -9,6 +9,7 @@ namespace CRM.Windows.FrmContactPerson
             InitializeComponent();
             WindowHelper.Resize(this, 320, 320);
             WindowHelper.TrackActive(this);
+            WindowHelper.SetIcon(this);
             view.DataContext = new FrmContactPersonVM(this);
         }
     }
