@@ -16,7 +16,7 @@ namespace CRM
         {
             IntPtr hwnd = GetHandle(window);
             double scale = GetDpiForWindow(hwnd) / 96.0;
-            window.AppWindow.Resize(new Windows.Graphics.SizeInt32((int)(width * scale), (int)(height * scale)));
+            window.AppWindow.Resize(new global::Windows.Graphics.SizeInt32((int)(width * scale), (int)(height * scale)));
         }
 
         /// <summary>Keeps <see cref="App.ActiveWindow"/> current for dialogs.</summary>
