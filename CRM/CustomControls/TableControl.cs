@@ -1,4 +1,4 @@
-using Microsoft.UI;
+﻿using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
@@ -13,7 +13,7 @@ using Windows.UI;
 namespace CRM.CustomControls
 {
     /// <summary>
-    /// Table for a DataView built from core controls: a header row (tap opens the filter flyout of the column)
+    /// Table for a DataView built from core controls: a header row (left click sorts, right click opens the filter flyout)
     /// above a ListView of rows. Filters are applied through DataView.RowFilter.
     /// </summary>
     public sealed class TableControl : UserControl
@@ -223,7 +223,7 @@ namespace CRM.CustomControls
                         Child = new TextBlock { Text = c.ColumnName, FontWeight = Microsoft.UI.Text.FontWeights.Bold, TextTrimming = TextTrimming.CharacterEllipsis }
                     };
                     string name = c.ColumnName;
-                    cell.Tapped += (s, e) => ShowFilterFlyout(name, cell);
+                    cell.Tapped += (s, e) => ToggleSort(name); // left click sorts, right click opens the filter menu
                     cell.RightTapped += (s, e) => ShowFilterFlyout(name, cell);
                     headerCells[name] = cell;
                     headerPanel.Children.Add(cell);
@@ -412,8 +412,6 @@ namespace CRM.CustomControls
             var panel = new StackPanel { Spacing = 6, Width = 240 };
             flyout.Content = panel;
 
-            panel.Children.Add(FlyoutButton("Sort ascending", () => { flyout.Hide(); Sort(columnName, "ASC"); }));
-            panel.Children.Add(FlyoutButton("Sort descending", () => { flyout.Hide(); Sort(columnName, "DESC"); }));
             panel.Children.Add(FlyoutButton("Clear all filters", () => { flyout.Hide(); ClearAllFilters(); }));
             panel.Children.Add(FlyoutButton("Delete this filter", () => { flyout.Hide(); ClearSelectedFilter(columnName); }));
 
@@ -438,9 +436,14 @@ namespace CRM.CustomControls
             flyout.ShowAt(anchor);
         }
 
-        private void Sort(string columnName, string direction)
+        private void ToggleSort(string columnName)
         {
-            attachedView!.Sort = "[" + columnName + "] " + direction;
+            if (attachedView == null)
+            {
+                return;
+            }
+            string asc = "[" + columnName + "] ASC";
+            attachedView.Sort = attachedView.Sort == asc ? "[" + columnName + "] DESC" : asc;
             Rebuild();
         }
 

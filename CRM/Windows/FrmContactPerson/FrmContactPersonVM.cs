@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows;
+using Microsoft.UI.Xaml;
 using System.Data;
 using System.Windows.Input;
 
@@ -40,7 +40,7 @@ namespace CRM.Windows.FrmContactPerson
                 }
                 catch(Exception e)
                 {
-                    MessageBox.Show("Could not load entry.\n" + e.Message + "\n" + e.StackTrace);
+                    Notifier.ShowMessage("Could not load entry.\n" + e.Message + "\n" + e.StackTrace);
                 }
             }
             else
@@ -137,7 +137,7 @@ namespace CRM.Windows.FrmContactPerson
 
             set
             {
-                if ( !(value!.ToString()!.Equals("m") || value.ToString()!.Equals("f")) )
+                if (!(value == "m" || value == "f"))
                 {
                     value = "";
                 }

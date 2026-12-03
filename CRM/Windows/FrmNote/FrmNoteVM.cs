@@ -4,9 +4,10 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows;
+using Microsoft.UI.Xaml;
 using System.Windows.Input;
 using System.IO;
+using WinRT.Interop;
 
 namespace CRM.Windows.FrmNote
 {
@@ -40,7 +41,7 @@ namespace CRM.Windows.FrmNote
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("Could not load entry.\n" + e.Message + "\n" + e.StackTrace);
+                    Notifier.ShowMessage("Could not load entry.\n" + e.Message + "\n" + e.StackTrace);
                 }
             }
             else
@@ -54,11 +55,11 @@ namespace CRM.Windows.FrmNote
 
         public ICommand SubmitCommand
         {
-            get { return new RelayCommand(p => Submit()); }
+            get { return new RelayCommand(async p => await Submit()); }
         }
         public ICommand AttachFileCommand
         {
-            get { return new RelayCommand(p => AttachFile()); }
+            get { return new RelayCommand(async p => await AttachFile()); }
         }
         public ICommand RemoveAttachmentCommand
         {
@@ -207,9 +208,9 @@ namespace CRM.Windows.FrmNote
        
         #endregion // Properties & fields
 
-        public void Submit()
+        public async Task Submit()
         {
-            CopyAttachment();
+            await CopyAttachment();
 
             if (CreatedBy == null) { CreatedBy = System.Environment.UserName; }
             if (EntryDate == null) { EntryDate = DateTime.Now; }
@@ -219,7 +220,7 @@ namespace CRM.Windows.FrmNote
             this.CloseWindow();
         }
 
-        public void CopyAttachment()
+        public async Task CopyAttachment()
         {
             if (PathSrcAttachment != null) // only copies new files as path is not set when existing note is loaded
             {
@@ -232,7 +233,7 @@ namespace CRM.Windows.FrmNote
                 pathDst += @"\" + Attachment;
                 if (File.Exists(pathDst))
                 {
-                    if (MessageBox.Show(Strings["MsgFileAlreadyExists"].ToString(), Strings["CaptionFileAlreadyExists"].ToString(), MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                    if (await Notifier.ConfirmAsync(Strings["MsgFileAlreadyExists"].ToString()!, Strings["CaptionFileAlreadyExists"].ToString()!))
                     {
                         File.Delete(pathDst);
                     }
@@ -254,18 +255,22 @@ namespace CRM.Windows.FrmNote
             PathSrcAttachment = null;
         }
 
-        public void AttachFile()
+        public async Task AttachFile()
         {
-            var ofd = new Microsoft.Win32.OpenFileDialog();
-
-            if (ofd.ShowDialog() == true)
+            if (Owner == null)
             {
-                if (File.Exists(ofd.FileName))
-                {
-                    Attachment = ofd.SafeFileName;
-                    pathSrcAttachment = ofd.FileName.Substring(0, ofd.FileName.Length - ofd.SafeFileName.Length);
-                }
-            }            
+                return; // the picker needs a window
+            }
+            var picker = new global::Windows.Storage.Pickers.FileOpenPicker();
+            picker.FileTypeFilter.Add("*");
+            InitializeWithWindow.Initialize(picker, WindowHelper.GetHandle(Owner));
+
+            var file = await picker.PickSingleFileAsync();
+            if (file != null && File.Exists(file.Path))
+            {
+                Attachment = file.Name;
+                pathSrcAttachment = file.Path.Substring(0, file.Path.Length - file.Name.Length);
+            }
         }
     }
 }

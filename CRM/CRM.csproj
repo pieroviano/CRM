@@ -39,9 +39,4 @@
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</Content>
 	</ItemGroup>
-	<!-- M1-TEMP -->
-	<ItemGroup>
-		<Compile Remove="Pages\Cockpit\**;Pages\ListOfCustomers\**;Windows\**" />
-		<Page Remove="Pages\Cockpit\**;Pages\ListOfCustomers\**;Windows\**" />
-	</ItemGroup>
 </Project>

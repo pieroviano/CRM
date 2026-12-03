@@ -4,7 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows;
+using Microsoft.UI.Xaml;
 using System.Windows.Input;
 
 namespace CRM.Windows.FrmCustomer
@@ -40,7 +40,7 @@ namespace CRM.Windows.FrmCustomer
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("Could not load entry.\n" + e.Message + "\n" + e.StackTrace);
+                    Notifier.ShowMessage("Could not load entry.\n" + e.Message + "\n" + e.StackTrace);
                 }
             }
             model.Id4Edit = null;

@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using System.IO;
-using System.Windows;
+using Microsoft.UI.Xaml;
 using CRM.Windows.FrmNote;
 using CRM.Windows.FrmContactPerson;
 
@@ -223,10 +223,6 @@ namespace CRM.Pages.Cockpit
             LoadContactPersonsAsync();
 
         }        
-        private void UpdateUI()
-        {
-            App.Current.MainWindow.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Input);
-        }
 
         private void UpdateMasterDataCustomer()
         {
@@ -299,19 +295,19 @@ namespace CRM.Pages.Cockpit
         private void NewContactPerson()
         {
             model.Id4Edit = null;
-            new FrmContactPerson().Show();
+            new FrmContactPerson().Activate();
         }
 
         private void EditContactPerson()
         {
             if (SelectedContactPerson == null)
             {                
-                MessageBox.Show(Strings["MsgSelectContactPerson"].ToString());
+                Notifier.ShowMessage(Strings["MsgSelectContactPerson"].ToString()!);
             }
             else
             {
                 model.Id4Edit = SelectedContactPerson[model.TblContactPersons.Id.Name].ToString();
-                new FrmContactPerson().Show();
+                new FrmContactPerson().Activate();
             }
         }
         #endregion // Contact Persons
@@ -341,7 +337,6 @@ namespace CRM.Pages.Cockpit
         {
             model.LoadNotes(Cid);
             Notes = model.Notes;
-            //UpdateUI();
         }
 
         private DataRowView? selectedNote;
@@ -379,21 +374,21 @@ namespace CRM.Pages.Cockpit
                     {
                         try
                         {
-                            System.Diagnostics.Process.Start(pathfile);
+                            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(pathfile) { UseShellExecute = true });
                         }
                         catch(Exception e)
                         {
-                            MessageBox.Show("Unable to open: " + pathfile + "\n" + e.Message + "\n" + e.StackTrace);
+                            Notifier.ShowMessage("Unable to open: " + pathfile + "\n" + e.Message + "\n" + e.StackTrace);
                         }
                     }
                     else
                     {
-                        MessageBox.Show(msg);
+                        Notifier.ShowMessage(msg);
                     }
                 }
                 else
                 {
-                    MessageBox.Show(msg);
+                    Notifier.ShowMessage(msg);
                 }
             }
         }
@@ -401,19 +396,19 @@ namespace CRM.Pages.Cockpit
         private void NewNote()
         {
             model.Id4Edit = null;
-            new FrmNote().Show();
+            new FrmNote().Activate();
         }
 
         private void EditNote()
         {
             if (SelectedNote == null)
             {
-                MessageBox.Show(Strings["MsgSelectNote"].ToString());
+                Notifier.ShowMessage(Strings["MsgSelectNote"].ToString()!);
             }
             else
             {
                 model.Id4Edit = SelectedNote[model.TblNotes.Id.Name].ToString();
-                new FrmNote().Show();
+                new FrmNote().Activate();
             }
         }
 
@@ -424,7 +419,7 @@ namespace CRM.Pages.Cockpit
             {
                 Directory.CreateDirectory(path);
             }
-            System.Diagnostics.Process.Start(path);
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
         }
 
         #endregion // Notes

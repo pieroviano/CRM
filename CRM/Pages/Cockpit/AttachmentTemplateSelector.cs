@@ -1,32 +1,26 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Controls;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using System.Data;
-using System.Windows;
 
 namespace CRM.Pages.Cockpit
 {
-    class AttachmentTemplateSelector : DataTemplateSelector
+    public class AttachmentTemplateSelector : DataTemplateSelector
     {
         public DataTemplate? DefaultTemplate { get; set; }
         public DataTemplate? AttachmentTemplate { get; set; }
 
-        public override DataTemplate? SelectTemplate(object? item, DependencyObject container)
+        protected override DataTemplate SelectTemplateCore(object item)
         {
-            DataRowView? dr = item as DataRowView;
-            FrameworkElement? element = container as FrameworkElement;
-
-            if (element != null && item != null && item is DataRowView)
+            if (item is DataRowView dr && !dr[Model.Model.GetModel().TblNotes.Attachment.Name].ToString()!.Equals(""))
             {
-                if (!dr![Model.Model.GetModel().TblNotes.Attachment.Name].ToString()!.Equals(""))
-                {
-                    return AttachmentTemplate;
-                }                
+                return AttachmentTemplate!;
             }
-            return DefaultTemplate;
+            return DefaultTemplate!;
+        }
+
+        protected override DataTemplate SelectTemplateCore(object item, DependencyObject container)
+        {
+            return SelectTemplateCore(item);
         }
     }
 }

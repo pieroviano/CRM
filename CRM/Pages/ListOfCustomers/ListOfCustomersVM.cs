@@ -5,14 +5,13 @@ using System.Text;
 using System.Threading.Tasks;
 using System.ComponentModel;
 using System.Windows.Input;
-using System.Windows;
+using Microsoft.UI.Xaml;
 using System.Data;
-using System.Windows.Data;
 using CRM.Windows.FrmCustomer;
 
 namespace CRM.Pages.ListOfCustomers
 {
-    class ListOfCustomersVM : ViewModelBase
+    public class ListOfCustomersVM : ViewModelBase
     {
         public ListOfCustomersVM()
         {
@@ -48,7 +47,7 @@ namespace CRM.Pages.ListOfCustomers
         {
             if (SelectedRow == null)
             {
-                MessageBox.Show(Strings["MsgSelectRow"].ToString());
+                Notifier.ShowMessage(Strings["MsgSelectRow"].ToString()!);
             }
             else
             {
@@ -86,19 +85,19 @@ namespace CRM.Pages.ListOfCustomers
         private void NewCustomer()
         {
             model.Id4Edit = null;
-            new FrmCustomer().Show();
+            new FrmCustomer().Activate();
         }
 
         private void EditCustomer()
         {
             if (SelectedRow == null)
             {
-                MessageBox.Show(Strings["MsgSelectCustomer"].ToString());
+                Notifier.ShowMessage(Strings["MsgSelectCustomer"].ToString()!);
             }
             else
             {
                 model.Id4Edit = SelectedRow[model.TblCustomers.Cid.Name].ToString();
-                new FrmCustomer().Show();
+                new FrmCustomer().Activate();
             }
         }
     }
