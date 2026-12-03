@@ -29,7 +29,7 @@ namespace CRM.Pages
             {
                 start = new Start.Start();
             }
-            App.Current.MainWindow.Content = start;
+            App.Current?.MainWindow?.Content = start;
         }
 
         private static ListOfCustomers.ListOfCustomers? listOfCustomers;
@@ -39,7 +39,7 @@ namespace CRM.Pages
             {
                 listOfCustomers = new Pages.ListOfCustomers.ListOfCustomers();
             }                           
-            App.Current.MainWindow.Content = listOfCustomers;
+            App.Current?.MainWindow?.Content = listOfCustomers;
         }
 
         private static Cockpit.Cockpit? cockpit;
@@ -49,27 +49,27 @@ namespace CRM.Pages
             {
                 cockpit = new Cockpit.Cockpit();
             }
-            App.Current.MainWindow.Content = cockpit;
+            App.Current?.MainWindow?.Content = cockpit;
         }
         public static void CockpitWithCid(String? cid)
         {
             if (cid == null || cid.Equals(""))
             {
-                MessageBox.Show(Config.GetConfig().Strings["MsgSelectCid"].ToString());
+                MessageBox.Show(Config.GetConfig().Strings["MsgSelectCid"]?.ToString()??string.Empty);
             }
             else
             {
                 try
                 {
-                    App.Current.MainWindow.Cursor = Cursors.Wait;
+                    App.Current?.MainWindow?.Cursor = Cursors.Wait;
                     if (cockpit == null)
                     {
                         cockpit = new Cockpit.Cockpit();
                     }
-                    Cockpit.CockpitVM cvm = (Cockpit.CockpitVM)cockpit.DataContext;
-                    App.Current.MainWindow.Content = cockpit;
-                    cvm.CidSearchBox = int.Parse(cid);
-                    cvm.UpdateCockpit();
+                    Cockpit.CockpitVM? cvm = (Cockpit.CockpitVM?)cockpit.DataContext;
+                    App.Current?.MainWindow?.Content = cockpit;
+                    cvm?.CidSearchBox = int.Parse(cid);
+                    cvm?.UpdateCockpit();
                 }
                 catch (Exception e)
                 {
@@ -77,7 +77,7 @@ namespace CRM.Pages
                 }
                 finally
                 {
-                    App.Current.MainWindow.Cursor = Cursors.Arrow;
+                    App.Current?.MainWindow?.Cursor = Cursors.Arrow;
                 }               
             }
         }

@@ -50,7 +50,7 @@ namespace CRM
             }
             if(!Directory.Exists(PathCustomerFolders))
             {
-                MessageBox.Show(String.Format(@Strings["MsgConfigPathDoesNotExist"].ToString()!, PathCustomerFolders));
+                MessageBox.Show(String.Format(@Strings["MsgConfigPathDoesNotExist"]?.ToString()!, PathCustomerFolders));
                 Environment.Exit(0);            
             }                        
         }

@@ -232,7 +232,7 @@ namespace CRM.Windows.FrmNote
                 pathDst += @"\" + Attachment;
                 if (File.Exists(pathDst))
                 {
-                    if (MessageBox.Show(Strings["MsgFileAlreadyExists"].ToString(), Strings["CaptionFileAlreadyExists"].ToString(), MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                    if (MessageBox.Show(Strings["MsgFileAlreadyExists"]?.ToString()??string.Empty, Strings["CaptionFileAlreadyExists"]?.ToString()??string.Empty, MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                     {
                         File.Delete(pathDst);
                     }

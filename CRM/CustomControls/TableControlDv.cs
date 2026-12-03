@@ -49,19 +49,19 @@ namespace CRM.CustomControls
         {
             if (e.PropertyType == typeof(DateTime))
             {
-                DataGridTextColumn? col = e.Column as DataGridTextColumn;
+                var col = e.Column as DataGridTextColumn;
                 if (col != null)
                 {
-                    col.Binding.StringFormat = "{0:dd.MM.yyyy HH:mm:ss}";
+                    col.Binding?.StringFormat = "{0:dd.MM.yyyy HH:mm:ss}";
                 }
             }
         }
 
         void HideColumn(object? sender, DataGridAutoGeneratingColumnEventArgs e)
         {
-            foreach (DataGridColumn ic in IgnorableColumns)
+            foreach (var ic in IgnorableColumns)
             {
-                if (e.Column.Header != null && e.Column.Header.ToString()!.Equals(ic.Header.ToString()))
+                if (e.Column.Header != null && e.Column.Header.ToString()!.Equals(ic.Header?.ToString()))
                 {
                     e.Column.Visibility = System.Windows.Visibility.Hidden;
                     break;
@@ -79,11 +79,11 @@ namespace CRM.CustomControls
         private void AddColumnsToDictionary()
         {
             filters.Clear();
-            foreach (DataGridColumn c in this.Columns)
+            foreach (var c in this.Columns)
             {
-                if (!filters.ContainsKey(c.Header.ToString()!))
+                if (!filters.ContainsKey(c.Header?.ToString()!))
                 {
-                    filters.Add(c.Header.ToString()!, null);
+                    filters.Add(c.Header?.ToString()!, null);
                 }
             }
         }
@@ -91,8 +91,8 @@ namespace CRM.CustomControls
         private void AddTypesToDictionary()
         {
             types.Clear();
-            DataView dv = (DataView)ItemsSource;
-            if (dv.Table != null)
+            var dv = ItemsSource as DataView;
+            if (dv?.Table != null)
             {
                 foreach (DataColumn col in dv.Table.Columns)
                 {
@@ -123,7 +123,7 @@ namespace CRM.CustomControls
             filters[columnName] = filterTerm;
             try
             {
-                ((DataView)this.ItemsSource).RowFilter = BuildFilterTerm();
+                ((DataView?)this.ItemsSource)?.RowFilter = BuildFilterTerm();
                 colHeader.Background = filteredBrush;
             }
             catch
@@ -135,10 +135,10 @@ namespace CRM.CustomControls
         {
             try
             {
-                ((DataView)this.ItemsSource).RowFilter = BuildFilterTerm();
-                foreach (DataGridColumn c in this.Columns)
+                ((DataView?)this.ItemsSource)?.RowFilter = BuildFilterTerm();
+                foreach (var c in this.Columns)
                 {
-                    if (filters[c.Header.ToString()!] != null)
+                    if (filters[c.Header?.ToString()!] != null)
                     {
                         GetHeader(c, this)!.Background = filteredBrush;
                     }
@@ -149,8 +149,8 @@ namespace CRM.CustomControls
 
         private String BuildFilterTerm()
         {
-            String filterTerm = "";
-            foreach (String key in filters.Keys)
+            var filterTerm = "";
+            foreach (var key in filters.Keys)
             {
                 if (filters[key] != null)
                 {
@@ -167,27 +167,27 @@ namespace CRM.CustomControls
         private void ClearAllFilters()
         {
             // set filters in dictionary to null
-            for (int i = 0; i < filters.Count; i++)
+            for (var i = 0; i < filters.Count; i++)
             {
                 filters[filters.Keys.ToArray<String>()[i]] = null;
             }
 
-            foreach (DataGridColumn c in this.Columns)
+            foreach (var c in this.Columns)
             {
-                DataGridColumnHeader? ch = GetHeader(c, this);
+                var ch = GetHeader(c, this);
                 if (ch != null)
                 {
                     ch.Background = unfilteredBrush;
                 }
             }
 
-            ((DataView)ItemsSource).RowFilter = "";
+            ((DataView?)ItemsSource)?.RowFilter = "";
         }
 
         private void ClearSelectedFilter(String columnName, DataGridColumnHeader colHeader)
         {
             filters[columnName] = null;
-            ((DataView)ItemsSource).RowFilter = BuildFilterTerm();
+            ((DataView?)ItemsSource)?.RowFilter = BuildFilterTerm();
             colHeader.Background = unfilteredBrush;
         }
 
@@ -200,12 +200,12 @@ namespace CRM.CustomControls
 
         private void SetUpColumnHeaders() // if DataGridColumnHeader only has to be created one time
         {
-            foreach (DataGridColumn c in this.Columns)
+            foreach (var c in this.Columns)
             {
-                DataGridColumnHeader? headerObj = GetHeader(c, this);
+                var headerObj = GetHeader(c, this);
                 if (headerObj != null)
                 {
-                    headerObj.ContextMenu = new TblContextMenu(c.Header.ToString()!, this, headerObj);
+                    headerObj.ContextMenu = new TblContextMenu(c.Header?.ToString()!, this, headerObj);
                 }
             }
         }
@@ -218,11 +218,11 @@ namespace CRM.CustomControls
 
         private DataGridColumnHeader? GetHeader(DataGridColumn column, DependencyObject reference)
         {
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(reference); i++)
+            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(reference); i++)
             {
-                DependencyObject child = VisualTreeHelper.GetChild(reference, i);
+                var child = VisualTreeHelper.GetChild(reference, i);
 
-                DataGridColumnHeader? colHeader = child as DataGridColumnHeader;
+                var colHeader = child as DataGridColumnHeader;
                 if ((colHeader != null) && (colHeader.Column == column))
                 {
                     return colHeader;
@@ -314,9 +314,9 @@ namespace CRM.CustomControls
             TextBox tbFilter = new TextBox();
             private void CreateTextFilterBox()
             {
-                MenuItem m = new MenuItem();
-                WrapPanel wp = new WrapPanel();
-                Button b = new Button();
+                var m = new MenuItem();
+                var wp = new WrapPanel();
+                var b = new Button();
                 b.Content = "apply filter";
                 b.Click += new RoutedEventHandler(MiFilter_Click);
                 wp.Children.Add(tbFilter);
@@ -329,10 +329,10 @@ namespace CRM.CustomControls
             }
             private String CreateFilterExpressionFromTextbox()
             {
-                bool isString = tblControl.types[this.colName] == "String";
-                bool isdate = tblControl.types[this.colName] == "Date";
-                String quotes = isString || isdate ? "'" : "";
-                String expr = isString ? "LIKE " : "= ";
+                var isString = tblControl.types[this.colName] == "String";
+                var isdate = tblControl.types[this.colName] == "Date";
+                var quotes = isString || isdate ? "'" : "";
+                var expr = isString ? "LIKE " : "= ";
                 expr += quotes + tbFilter.Text + quotes;
                 return expr;
             }
@@ -352,9 +352,9 @@ namespace CRM.CustomControls
             private void CreateDateFilter()
             {
                 // create date pickers
-                WrapPanel wpStart = CreateDateFilterWrapPanel("Start:", out startDatePicker);
-                WrapPanel wpEnd = CreateDateFilterWrapPanel("End:", out endDatePicker);
-                WrapPanel wp = new WrapPanel();
+                var wpStart = CreateDateFilterWrapPanel("Start:", out startDatePicker);
+                var wpEnd = CreateDateFilterWrapPanel("End:", out endDatePicker);
+                var wp = new WrapPanel();
                 wp.Children.Add(wpStart);
                 wp.Children.Add(wpEnd);
                 wp.Orientation = Orientation.Vertical;
@@ -362,13 +362,13 @@ namespace CRM.CustomControls
                 endDatePicker.SelectedDateChanged += new EventHandler<SelectionChangedEventArgs>(endDatePicker_SelectedDateChanged);
 
                 // create filter button
-                Button b = new Button();
+                var b = new Button();
                 b.Content = "Apply filter";
                 b.Click += new RoutedEventHandler(ApplyDateFilter_Click);
                 b.Width = 102;
-                WrapPanel wpButton = new WrapPanel();
+                var wpButton = new WrapPanel();
                 wpButton.Orientation = Orientation.Horizontal;
-                Label lbl = new Label(); // empty label in order to position button
+                var lbl = new Label(); // empty label in order to position button
                 lbl.Width = 40;
                 wpButton.Children.Add(lbl);
                 wpButton.Children.Add(b);
@@ -381,9 +381,9 @@ namespace CRM.CustomControls
             }
             private WrapPanel CreateDateFilterWrapPanel(String text, out DatePicker datePicker)
             {
-                WrapPanel wp = new WrapPanel();
+                var wp = new WrapPanel();
                 datePicker = new DatePicker();
-                Label lbl = new Label();
+                var lbl = new Label();
                 lbl.Content = text;
                 lbl.Width = 40;
                 lbl.HorizontalAlignment = System.Windows.HorizontalAlignment.Right;
@@ -394,7 +394,7 @@ namespace CRM.CustomControls
             }
             private String CreateFilterExpressionFromDatePickers()
             {
-                String expr = " >='" + startDatePicker.SelectedDate + "' AND [" + colName + "] <'" + ((DateTime)endDatePicker.SelectedDate!).AddDays(1).Date + "'";
+                var expr = " >='" + startDatePicker.SelectedDate + "' AND [" + colName + "] <'" + ((DateTime)endDatePicker.SelectedDate!).AddDays(1).Date + "'";
                 return expr;
             }
             void startDatePicker_SelectedDateChanged(object? sender, SelectionChangedEventArgs e)
@@ -436,7 +436,7 @@ namespace CRM.CustomControls
                 {
                     return;
                 }
-                MenuItem mi = new MenuItem();
+                var mi = new MenuItem();
                 mi.Header = "Select items";
                 mi.Click += new RoutedEventHandler(MiCreateTreeView_Click);
                 mi.StaysOpenOnClick = true;
@@ -445,7 +445,7 @@ namespace CRM.CustomControls
             void MiCreateTreeView_Click(object sender, RoutedEventArgs e)
             {
                 this.Cursor = System.Windows.Input.Cursors.Wait;
-                MenuItem mi = (MenuItem)sender;
+                var mi = (MenuItem)sender;
                 this.Items.Remove(mi);
                 CreateTreeView();
                 this.UpdateLayout();
@@ -461,10 +461,10 @@ namespace CRM.CustomControls
 
                 tv = new TreeView();
 
-                IEnumerable<String> list = (from r in ((DataView)tblControl.ItemsSource).Table!.AsEnumerable()
+                var list = (from r in ((DataView?)tblControl.ItemsSource)?.Table!.AsEnumerable()
                                             select r[colName].ToString()).Distinct();
 
-                CheckBox cbAll = new CheckBox();
+                var cbAll = new CheckBox();
                 cbAll.Content = "All";
                 cbAll.Click += new RoutedEventHandler(cbAll_Click);
                 cbAll.IsChecked = true;
@@ -483,18 +483,18 @@ namespace CRM.CustomControls
                     list = list.OrderBy(s => s);
                 }
 
-                foreach (String s in list)
+                foreach (var s in list)
                 {
-                    CheckBox cb = new CheckBox();
+                    var cb = new CheckBox();
                     cb.Content = s;
                     cb.Click += new RoutedEventHandler(cb_Click);
                     cb.IsChecked = true;
                     tv.Items.Add(cb);
                 }
 
-                MenuItem m = new MenuItem();
-                WrapPanel wp = new WrapPanel();
-                Button b = new Button();
+                var m = new MenuItem();
+                var wp = new WrapPanel();
+                var b = new Button();
                 b.Content = "Apply filter";
                 b.Click += new RoutedEventHandler(ApplyCheckBoxFilter_Click);
                 wp.Orientation = Orientation.Vertical;
@@ -517,7 +517,7 @@ namespace CRM.CustomControls
             {
                 if (((CheckBox)sender).IsChecked != true)
                 {
-                    ((CheckBox)tv.Items[0]).IsChecked = false;
+                    ((CheckBox?)tv.Items[0])?.IsChecked = false;
                 }
             }
             /// <summary>
@@ -526,22 +526,22 @@ namespace CRM.CustomControls
             void cbAll_Click(object sender, RoutedEventArgs e)
             {
                 Cursor = System.Windows.Input.Cursors.Wait;
-                bool cbState = ((CheckBox)sender).IsChecked == true ? true : false;
-                for (int i = 1; i < tv.Items.Count; i++)
+                var cbState = ((CheckBox)sender).IsChecked == true ? true : false;
+                for (var i = 1; i < tv.Items.Count; i++)
                 {
-                    ((CheckBox)tv.Items[i]).IsChecked = cbState;
+                    ((CheckBox?)tv.Items[i])?.IsChecked = cbState;
                 }
                 Cursor = System.Windows.Input.Cursors.Arrow;
             }
             private String CreateFilterExpressionFromCheckboxes()
             {
-                String quotes = "";
+                var quotes = "";
                 quotes = tblControl.types[this.colName] == "String" ? "'" : quotes;
                 quotes = tblControl.types[this.colName] == "Date" ? "'" : quotes;
                 var qry = from CheckBox cb in tv.Items
-                          where cb.IsChecked == true && cb.Content.ToString() != "All"
-                          select quotes + cb.Content.ToString() + quotes;
-                String expr = "IN (" + String.Join(",", qry) + ")";
+                          where cb.IsChecked == true && cb.Content?.ToString() != "All"
+                          select quotes + cb.Content?.ToString() + quotes;
+                var expr = "IN (" + String.Join(",", qry) + ")";
                 return expr;
             }
             void ApplyCheckBoxFilter_Click(object sender, RoutedEventArgs e)
@@ -556,7 +556,7 @@ namespace CRM.CustomControls
 
             private void CreateTestDataType()
             {
-                MenuItem m = new MenuItem();
+                var m = new MenuItem();
                 m.Header = "Test DataType";
                 m.Click += new RoutedEventHandler(TblContextMenu_Click);
                 this.Items.Add(m);

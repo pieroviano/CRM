@@ -225,7 +225,8 @@ namespace CRM.Pages.Cockpit
         }        
         private void UpdateUI()
         {
-            App.Current.MainWindow.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Input);
+            if (App.Current != null)
+                App.Current.MainWindow?.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Input);
         }
 
         private void UpdateMasterDataCustomer()
@@ -306,7 +307,7 @@ namespace CRM.Pages.Cockpit
         {
             if (SelectedContactPerson == null)
             {                
-                MessageBox.Show(Strings["MsgSelectContactPerson"].ToString());
+                MessageBox.Show(Strings["MsgSelectContactPerson"]?.ToString()??string.Empty);
             }
             else
             {
@@ -369,7 +370,7 @@ namespace CRM.Pages.Cockpit
 
             if (SelectedNote is DataRowView)
             {
-                String msg = Strings["MsgFileDoesNotExist"].ToString()!;
+                String msg = Strings["MsgFileDoesNotExist"]?.ToString()!;
                 DataRowView r = (DataRowView)SelectedNote;
                 String attachment = r[model.TblNotes.Attachment.Name].ToString()!;
                 if (attachment.Length != 0)
@@ -408,7 +409,7 @@ namespace CRM.Pages.Cockpit
         {
             if (SelectedNote == null)
             {
-                MessageBox.Show(Strings["MsgSelectNote"].ToString());
+                MessageBox.Show(Strings["MsgSelectNote"]?.ToString()??string.Empty);
             }
             else
             {

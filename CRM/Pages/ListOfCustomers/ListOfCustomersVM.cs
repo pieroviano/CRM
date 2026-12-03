@@ -48,7 +48,7 @@ namespace CRM.Pages.ListOfCustomers
         {
             if (SelectedRow == null)
             {
-                MessageBox.Show(Strings["MsgSelectRow"].ToString());
+                MessageBox.Show(Strings["MsgSelectRow"]?.ToString()??string.Empty);
             }
             else
             {
@@ -93,11 +93,11 @@ namespace CRM.Pages.ListOfCustomers
         {
             if (SelectedRow == null)
             {
-                MessageBox.Show(Strings["MsgSelectCustomer"].ToString());
+                MessageBox.Show(Strings["MsgSelectCustomer"]?.ToString()?? string.Empty);
             }
             else
             {
-                model.Id4Edit = SelectedRow[model.TblCustomers.Cid.Name].ToString();
+                model.Id4Edit = SelectedRow[model.TblCustomers.Cid.Name]?.ToString();
                 new FrmCustomer().Show();
             }
         }
